@@ -151,6 +151,7 @@
     .btn-yellow { background: var(--yellow); color: var(--ink); }
     .btn-white { background: #fff; color: var(--ink); }
     .btn-sm { padding: 7px 12px; font-size: 0.85rem; box-shadow: 3px 3px 0 var(--ink); }
+    #quickHairBar button.active { background: var(--pink); color: #fff; }
 
     .metrics {
       display: grid;
@@ -190,6 +191,15 @@
       margin-bottom: 20px;
     }
 
+    .verdict-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
     .score-pill {
       display: inline-block;
       background: var(--yellow);
@@ -198,7 +208,6 @@
       padding: 6px 14px;
       border: 3px solid var(--ink);
       font-size: 1rem;
-      margin-bottom: 12px;
       transform: rotate(-1deg);
     }
 
@@ -292,12 +301,12 @@
     <section class="card">
       <div class="card-title">
         <span>1. Dove sei oggi?</span>
-        <button class="btn-white btn-sm" id="toggleApiBtn">⚙️ Chiave Gemini</button>
+        <button type="button" class="btn-white btn-sm" id="toggleApiBtn">Chiave Gemini</button>
       </div>
       <div class="controls">
         <input type="text" id="cityInput" placeholder="Scrivi una città (es. Milano, Roma, Londra...)" />
-        <button id="searchBtn">Cerca</button>
-        <button class="btn-dark" id="geoBtn">📍 Usa la mia posizione</button>
+        <button type="button" id="searchBtn">Cerca</button>
+        <button type="button" class="btn-dark" id="geoBtn">Usa la mia posizione</button>
       </div>
       <div id="apiPanel" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 2px dashed #141115;">
         <p style="font-size: 0.85rem; margin-bottom: 8px;">
@@ -305,7 +314,7 @@
         </p>
         <div class="controls">
           <input type="password" id="apiKeyInput" placeholder="AIza..." />
-          <button class="btn-yellow" id="saveApiBtn">Salva chiave</button>
+          <button type="button" class="btn-yellow" id="saveApiBtn">Salva chiave</button>
         </div>
       </div>
       <div class="status" id="locationStatus">Inserisci una città o usa il GPS per leggere umidità, punto di rugiada e vento.</div>
@@ -333,41 +342,50 @@
     <!-- PROFILO CAPELLO -->
     <section class="card card-pink">
       <div class="card-title">
-        <span>2. Il tuo profilo capello</span>
-        <button class="btn-white btn-sm" id="toggleQuizBtn">Fai / Rifai il quiz</button>
+        <span>2. Che capello hai?</span>
+        <button type="button" class="btn-white btn-sm" id="toggleQuizBtn">Fai / Rifai il quiz</button>
       </div>
       <div id="profileSummary">
         <span class="profile-badge" id="profileBadge">Nessun profilo salvato</span>
         <p style="margin-top: 8px; font-size: 0.92rem;" id="profileDesc">
-          Fai il mini-quiz di 30 secondi così il verdetto sarà cucito addosso ai tuoi capelli.
+          Scegli riccio, mosso o liscio qui sotto oppure fai il mini-quiz di 30 secondi.
         </p>
+      </div>
+
+      <div class="controls" id="quickHairBar" style="margin-top: 12px;">
+        <button type="button" class="btn-white btn-sm" data-hair="Riccio">Riccio</button>
+        <button type="button" class="btn-white btn-sm" data-hair="Mosso">Mosso</button>
+        <button type="button" class="btn-white btn-sm" data-hair="Liscio">Liscio</button>
       </div>
 
       <div id="quizArea" class="hidden" style="margin-top: 16px;">
         <div class="q-block" data-q="forma">
           <p>A. Asciugati all'aria senza spazzola, come sono?</p>
-          <button class="quiz-option" data-val="Lisci">Lisci naturali (tipo 1)</button>
-          <button class="quiz-option" data-val="Mossi">Mossi a "S" (tipo 2)</button>
-          <button class="quiz-option" data-val="Ricci">Ricci o molto mossi (tipo 3/4)</button>
+          <button type="button" class="quiz-option" data-val="Liscio">Lisci naturali (tipo 1)</button>
+          <button type="button" class="quiz-option" data-val="Mosso">Mossi a "S" (tipo 2)</button>
+          <button type="button" class="quiz-option" data-val="Riccio">Ricci o molto mossi (tipo 3/4)</button>
         </div>
         <div class="q-block" data-q="umidita">
           <p>B. Appena c'è nebbia o umidità, che dramma succede?</p>
-          <button class="quiz-option" data-val="Crespo esplosivo">Si gonfiano e diventano crespi subito</button>
-          <button class="quiz-option" data-val="Appiattimento">Si afflosciano e perdono piega/volume</button>
-          <button class="quiz-option" data-val="Elettrici">Si elettrizzano o restano più o meno uguali</button>
+          <button type="button" class="quiz-option" data-val="Crespo esplosivo">Si gonfiano e diventano crespi subito</button>
+          <button type="button" class="quiz-option" data-val="Appiattimento">Si afflosciano e perdono piega/volume</button>
+          <button type="button" class="quiz-option" data-val="Elettrici">Si elettrizzano o restano più o meno uguali</button>
         </div>
         <div class="q-block" data-q="porosita">
           <p>C. Quanto ci mettono ad asciugarsi?</p>
-          <button class="quiz-option" data-val="Alta porosità">Un attimo (assorbono tutto subito)</button>
-          <button class="quiz-option" data-val="Bassa porosità">Una vita (l'acqua fatica a entrare/uscire)</button>
+          <button type="button" class="quiz-option" data-val="Alta porosità">Un attimo (assorbono tutto subito)</button>
+          <button type="button" class="quiz-option" data-val="Bassa porosità">Una vita (l'acqua fatica a entrare/uscire)</button>
         </div>
-        <button id="saveQuizBtn">Salva il mio profilo</button>
+        <button type="button" id="saveQuizBtn">Salva il mio profilo</button>
       </div>
     </section>
 
     <!-- VERDETTO -->
     <section class="verdict-box" id="verdictBox">
-      <div class="score-pill" id="riskScore">RISCHIO CRESPO: -- / 10</div>
+      <div class="verdict-top">
+        <div class="score-pill" id="riskScore">RISCHIO CRESPO: -- / 10</div>
+        <button type="button" class="btn-yellow btn-sm" id="rerollBtn">Nuovo verdetto</button>
+      </div>
       <div class="verdict-text" id="verdictText">
         Scegli una città qui sopra: le Plastics non possono giudicare la tua piega senza sapere quanta umidità c'è fuori.
       </div>
@@ -413,18 +431,34 @@
       profileBadge: document.getElementById('profileBadge'),
       profileDesc: document.getElementById('profileDesc'),
       riskScore: document.getElementById('riskScore'),
+      rerollBtn: document.getElementById('rerollBtn'),
       verdictText: document.getElementById('verdictText'),
       verdictStyle: document.getElementById('verdictStyle'),
       verdictTip: document.getElementById('verdictTip')
     };
 
-    // Carica profilo e API key salvati
+    function pickRandom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function syncQuickHairButtons(forma) {
+      document.querySelectorAll('#quickHairBar button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.hair === forma);
+      });
+    }
+
     function loadSaved() {
       const savedProfile = localStorage.getItem('hairProfile');
       if (savedProfile) {
         const p = JSON.parse(savedProfile);
-        els.profileBadge.textContent = `${p.forma} · ${p.porosita}`;
-        els.profileDesc.textContent = `Reazione all'umidità: ${p.umidita}.`;
+        const forma = p.forma || 'Mosso';
+        const porosita = p.porosita || 'Alta porosità';
+        const umidita = p.umidita || 'Crespo esplosivo';
+        els.profileBadge.textContent = `${forma} · ${porosita}`;
+        els.profileDesc.textContent = `Reazione all'umidità: ${umidita}.`;
+        syncQuickHairButtons(forma);
+      } else {
+        syncQuickHairButtons(null);
       }
       const savedKey = localStorage.getItem('geminiApiKey');
       if (savedKey) els.apiKeyInput.value = savedKey;
@@ -437,6 +471,18 @@
       els.apiPanel.classList.add('hidden');
       if (currentWeather) generateVerdict();
     };
+
+    document.querySelectorAll('#quickHairBar button').forEach(btn => {
+      btn.onclick = () => {
+        const saved = JSON.parse(localStorage.getItem('hairProfile') || '{}');
+        saved.forma = btn.dataset.hair;
+        saved.umidita = saved.umidita || 'Crespo esplosivo';
+        saved.porosita = saved.porosita || 'Alta porosità';
+        localStorage.setItem('hairProfile', JSON.stringify(saved));
+        loadSaved();
+        if (currentWeather) generateVerdict();
+      };
+    });
 
     els.toggleQuizBtn.onclick = () => els.quizArea.classList.toggle('hidden');
 
@@ -461,7 +507,14 @@
       if (currentWeather) generateVerdict();
     };
 
-    // Cerca città con Open-Meteo Geocoding
+    els.rerollBtn.onclick = () => {
+      if (!currentWeather) {
+        els.locationStatus.textContent = 'Prima scegli una città o usa la tua posizione.';
+        return;
+      }
+      generateVerdict();
+    };
+
     els.searchBtn.onclick = async () => {
       const name = els.cityInput.value.trim();
       if (!name) return;
@@ -481,7 +534,6 @@
       }
     };
 
-    // Geolocalizzazione
     els.geoBtn.onclick = () => {
       if (!navigator.geolocation) {
         els.locationStatus.textContent = 'Il tuo browser non supporta la geolocalizzazione.';
@@ -517,13 +569,18 @@
     }
 
     async function generateVerdict() {
-      const profile = JSON.parse(localStorage.getItem('hairProfile') || '{"forma":"Mossi","umidita":"Crespo esplosivo","porosita":"Alta porosità"}');
+      const saved = JSON.parse(localStorage.getItem('hairProfile') || '{}');
+      const profile = {
+        forma: saved.forma || 'Mosso',
+        umidita: saved.umidita || 'Crespo esplosivo',
+        porosita: saved.porosita || 'Alta porosità'
+      };
+
       const hum = currentWeather.relative_humidity_2m;
       const dew = currentWeather.dew_point_2m;
       const wind = currentWeather.wind_gusts_10m;
       const rain = currentWeather.precipitation;
 
-      // Calcolo score locale (funziona sempre)
       let score = 2;
       if (hum > 70) score += 2;
       if (hum > 85) score += 2;
@@ -536,46 +593,88 @@
       if (apiKey) {
         els.verdictText.textContent = 'Le Plastics stanno consultando lo specchio con Gemini...';
         try {
-          const prompt = `Sei l'autrice del Burn Book in stile Mean Girls, ironica ma super utile.
-Dati meteo di ${currentCity}: temperatura ${currentWeather.temperature_2m}°C, umidità ${hum}%, punto di rugiada ${dew}°C, vento/raffiche ${wind} km/h, pioggia ${rain}mm.
-Profilo capelli dell'utente: ${profile.forma}, reazione umidità: ${profile.umidita}, ${profile.porosita}.
-Rispondi SOLO in JSON valido con queste 3 chiavi in italiano:
-{"verdetto": "frase ironica di 1-2 righe", "piega": "piega consigliata oggi", "tip": "consiglio rapido prodotto/tecnica"}`;
+          const prompt = `Sei l'autrice del Burn Book in stile Mean Girls, ironica ma pratica.
+Città: ${currentCity}. Temp: ${currentWeather.temperature_2m}°C, umidità: ${hum}%, rugiada: ${dew}°C, raffiche: ${wind} km/h, pioggia: ${rain}mm.
+Capelli: ${profile.forma}, umidità: ${profile.umidita}, ${profile.porosita}.
+Rispondi SOLO con JSON valido: {"verdetto":"...","piega":"...","tip":"..."}`;
 
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-          });
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            }
+          );
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           const raw = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
           const parsed = JSON.parse(raw);
 
-          els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10`;
+          els.locationStatus.textContent = `Meteo live: ${currentCity} · Verdetto Gemini`;
+          els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10 (${profile.forma})`;
           els.verdictText.textContent = parsed.verdetto;
           els.verdictStyle.textContent = parsed.piega;
           els.verdictTip.textContent = parsed.tip;
           return;
         } catch (err) {
-          console.warn('Fallback locale attivato:', err);
+          els.locationStatus.textContent = `Meteo live: ${currentCity} (Gemini non risposto: ${err.message} — uso varianti locali)`;
         }
       }
 
-      // Fallback locale ironico
-      els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10`;
-      if (score >= 8) {
-        els.verdictText.textContent = `"Stop trying to make la piastra happen." Con ${hum}% di umidità fuori è uno scherzo: raccoglili prima che diventino una nuvola.`;
-        els.verdictStyle.textContent = 'Chignon basso tirato (sleek bun) o treccia morbida.';
-        els.verdictTip.textContent = 'Olio o siero anti-umidità sulle lunghezze e non toccarli da asciutti.';
-      } else if (score >= 5) {
-        els.verdictText.textContent = `Situazione da tenere d'occhio a ${currentCity}: il vento a ${Math.round(wind)} km/h e l'umidità al ${hum}% non perdonano le pieghe improvvisate.`;
-        els.verdictStyle.textContent = 'Semiraccolto chic o mollettone pronto in borsa.';
-        els.verdictTip.textContent = 'Usa un termoprotettore anti-crespo e chiudi con un velo di lacca flessibile.';
-      } else {
-        els.verdictText.textContent = `È ufficialmente un giorno da protagonista: l'aria è dalla tua parte, i tuoi capelli ${profile.forma.toLowerCase()} possono uscire senza drammi.`;
-        els.verdictStyle.textContent = 'Sciolti al massimo del volume o piega morbida.';
-        els.verdictTip.textContent = 'Basta una goccia di olio leggero sulle punte per la lucidità.';
-      }
+      const bank = {
+        alto: {
+          Riccio: [
+            `Su un riccio con ${hum}% di umidità a ${currentCity}, la definizione o regge con gel/leave-in o diventa una nuvola.`,
+            `Punto di rugiada a ${Math.round(dew)}°C: oggi il riccio chiede idratazione e mani a posto.`
+          ],
+          Mosso: [
+            `Con raffiche a ${Math.round(wind)} km/h e umidità alta, il mosso fa il furbo: o lo valorizzi o lo leghi.`,
+            `Piastra liscia oggi? A ${currentCity} è quasi una provocazione.`
+          ],
+          Liscio: [
+            `Anche i lisci soffrono quando l'umidità tocca il ${hum}%: radici gonfie e punte ribelli in agguato.`,
+            `Aria pesante a ${currentCity}: oggi il liscio perfetto dura quanto un battito di ciglia.`
+          ]
+        },
+        medio: {
+          Riccio: [
+            `Giornata gestibile per i ricci a ${currentCity}: occhio solo alle raffiche da ${Math.round(wind)} km/h.`,
+            `Con ${hum}% di umidità non è un disastro, ma il refresh veloce serve.`
+          ],
+          Mosso: [
+            `I mossi hanno margine oggi, ma tieni un elastico morbido in borsa se cambia l'aria.`,
+            `A ${currentCity} il mosso può cavarsela, basta non spazzolarlo da asciutto.`
+          ],
+          Liscio: [
+            `Base discreta per il liscio, basta non esagerare con i prodotti che appesantiscono.`,
+            `Equilibrio fragile a ${currentCity}: occhio al punto di rugiada a ${Math.round(dew)}°C.`
+          ]
+        },
+        basso: {
+          Riccio: [
+            `Aria amica a ${currentCity}: i ricci possono uscire senza il solito assedio dell'umidità.`,
+            `Giornata rara per un riccio definito senza drammi.`
+          ],
+          Mosso: [
+            `Condizioni ottime per un mosso pulito e duraturo.`,
+            `Oggi a ${currentCity} il mosso regge la scena senza bisogno di miracoli.`
+          ],
+          Liscio: [
+            `Via libera al liscio: oggi l'aria non ti gioca contro.`,
+            `Piega salva a ${currentCity}: puoi puntare sul volume pulito.`
+          ]
+        }
+      };
+
+      const tier = score >= 8 ? 'alto' : score >= 5 ? 'medio' : 'basso';
+      const pool = bank[tier][profile.forma] || bank[tier].Mosso;
+
+      els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10 (${profile.forma})`;
+      els.verdictText.textContent = pickRandom(pool);
+      els.verdictStyle.textContent = score >= 8 ? 'Raccolto o treccia.' : score >= 5 ? 'Semiraccolto.' : 'Sciolti.';
+      els.verdictTip.textContent = rain > 0 ? 'Ombrello + sigillante sulle punte.' : 'Pochi tocchi dopo l’asciugatura.';
     }
 
     loadSaved();
