@@ -5,104 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hair Burn Book — Meteo, Orari & Routine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --pink: #ff1493;
-      --hot-pink: #ff4fa3;
-      --soft-pink: #ffe4f1;
-      --ink: #141115;
-      --paper: #fffdfb;
-      --yellow: #ffea56;
-      --mint: #c8f7dc;
-      --lilac: #ead7ff;
+      --hot-pink: #ff5ab5;
+      --soft-pink: #fff0f7;
+      --ink: #151218;
+      --paper: #ffffff;
+      --yellow: #ffe64d;
+      --mint: #c9f7df;
+      --lilac: #e9d8ff;
+      --muted: #5d5666;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Space Grotesk', sans-serif;
-      background-color: var(--soft-pink);
-      background-image:
-        radial-gradient(#ff99c8 1.2px, transparent 1.2px),
-        linear-gradient(135deg, #ffd6ea 0%, #fff0f7 100%);
-      background-size: 20px 20px, 100% 100%;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 20, 147, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(255, 230, 77, 0.28), transparent 34%),
+        var(--soft-pink);
       color: var(--ink);
       min-height: 100vh;
-      padding: 20px 14px 48px;
+      padding: 18px 14px 52px;
     }
 
-    .container { max-width: 840px; margin: 0 auto; }
+    .container { max-width: 900px; margin: 0 auto; }
 
-    header { text-align: center; margin-bottom: 22px; }
+    /* Topbar moderna */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
 
-    .badge-top {
-      display: inline-block;
-      background: var(--ink);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      transform: rotate(-2deg);
-      box-shadow: 4px 4px 0 var(--pink);
-      margin-bottom: 12px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     h1 {
       font-family: 'Archivo Black', sans-serif;
-      font-size: clamp(2rem, 6vw, 3.4rem);
-      line-height: 0.98;
+      font-size: clamp(1.55rem, 4.2vw, 2.35rem);
+      line-height: 1;
       text-transform: uppercase;
-      color: var(--paper);
+      color: #fff;
       background: var(--pink);
-      display: inline-block;
-      padding: 10px 20px;
-      transform: rotate(-1deg);
-      border: 4px solid var(--ink);
-      box-shadow: 8px 8px 0 var(--ink);
-      letter-spacing: -1px;
+      padding: 9px 15px;
+      border-radius: 14px;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      letter-spacing: -0.5px;
     }
 
-    .subtitle {
+    .tagline {
       font-family: 'Permanent Marker', cursive;
-      font-size: 1.15rem;
-      color: var(--ink);
-      margin-top: 14px;
+      font-size: 0.98rem;
+      color: var(--muted);
     }
+
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .card {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 7px 7px 0 var(--ink);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--ink);
       padding: 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .card-pink { background: #fff0f8; }
-
-    .card-title {
-      font-family: 'Archivo Black', sans-serif;
-      font-size: 1.08rem;
-      text-transform: uppercase;
-      margin-bottom: 12px;
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .card-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
 
-    input[type="text"], input[type="password"], select {
+    .controls { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+
+    input[type="text"], input[type="password"] {
       flex: 1;
-      min-width: 170px;
-      padding: 10px 13px;
-      border: 3px solid var(--ink);
+      min-width: 180px;
+      padding: 11px 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
       font-family: inherit;
       font-size: 0.96rem;
       font-weight: 600;
@@ -110,28 +116,29 @@
       outline: none;
     }
 
-    input:focus, select:focus { box-shadow: 4px 4px 0 var(--pink); }
+    input:focus { box-shadow: 3px 3px 0 var(--pink); }
 
     button {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 0.9rem;
       padding: 10px 14px;
-      border: 3px solid var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
       background: var(--pink);
       color: #fff;
       cursor: pointer;
-      box-shadow: 4px 4px 0 var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
       transition: transform 0.1s, box-shadow 0.1s;
     }
 
-    button:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
-    button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    button:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
 
     .btn-dark { background: var(--ink); color: #fff; }
     .btn-yellow { background: var(--yellow); color: var(--ink); }
     .btn-white { background: #fff; color: var(--ink); }
-    .btn-sm { padding: 7px 11px; font-size: 0.82rem; box-shadow: 3px 3px 0 var(--ink); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 10px; }
 
     #quickHairBar button.active,
     #toneBar button.active,
@@ -141,45 +148,49 @@
       color: #fff;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+    @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+
     #map {
-      height: 250px;
+      height: 245px;
       width: 100%;
-      margin-top: 14px;
-      border: 3px solid var(--ink);
-      box-shadow: 4px 4px 0 rgba(20, 17, 21, 0.2);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
       z-index: 1;
     }
 
     .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     .metric-box {
-      border: 3px solid var(--ink);
-      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: var(--soft-pink);
       padding: 12px;
-      text-align: center;
-      box-shadow: 4px 4px 0 rgba(20, 17, 21, 0.15);
     }
 
-    .metric-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #555; }
-    .metric-val { font-family: 'Archivo Black', sans-serif; font-size: 1.42rem; margin-top: 4px; color: var(--pink); }
+    .metric-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .metric-val { font-family: 'Archivo Black', sans-serif; font-size: 1.35rem; margin-top: 3px; color: var(--pink); }
 
-    /* Fasce orarie */
     .hourly-strip {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding: 4px 2px 8px;
       margin-top: 10px;
     }
 
     .hour-chip {
-      min-width: 96px;
+      min-width: 94px;
       border: 2px solid var(--ink);
+      border-radius: 14px;
       background: #fff;
       padding: 9px 8px;
       text-align: center;
@@ -187,31 +198,41 @@
       flex-shrink: 0;
     }
 
-    .hour-chip.active {
-      background: var(--yellow);
-      box-shadow: 3px 3px 0 var(--ink);
-    }
-
-    .hour-chip strong { display: block; font-size: 0.9rem; }
-    .hour-chip .h-hum { font-weight: 700; color: var(--pink); font-size: 0.88rem; }
-    .hour-chip .h-sub { font-size: 0.74rem; color: #444; }
+    .hour-chip.active { background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); }
+    .hour-chip strong { display: block; font-size: 0.88rem; }
+    .hour-chip .h-hum { font-weight: 700; color: var(--pink); font-size: 0.86rem; }
+    .hour-chip .h-sub { font-size: 0.72rem; color: var(--muted); }
 
     .window-banner {
-      margin-top: 10px;
+      margin-top: 8px;
       padding: 9px 12px;
       border: 2px solid var(--ink);
+      border-radius: 12px;
       background: var(--mint);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-weight: 700;
+      font-size: 0.8rem;
     }
 
     .verdict-box {
       background: var(--ink);
       color: #fff;
-      border: 3px solid var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
       box-shadow: 7px 7px 0 var(--pink);
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
     }
 
     .verdict-top {
@@ -224,17 +245,16 @@
     }
 
     .score-pill {
-      display: inline-block;
       background: var(--yellow);
       color: var(--ink);
       font-family: 'Archivo Black', sans-serif;
       padding: 6px 14px;
-      border: 3px solid var(--ink);
-      font-size: 0.94rem;
-      transform: rotate(-1deg);
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      font-size: 0.9rem;
     }
 
-    .verdict-text { font-size: 1.1rem; line-height: 1.5; margin-bottom: 14px; font-weight: 600; }
+    .verdict-text { font-size: 1.12rem; line-height: 1.55; margin-bottom: 14px; font-weight: 500; }
 
     .verdict-grid {
       display: grid;
@@ -243,32 +263,25 @@
     }
 
     .verdict-sub {
-      background: rgba(255, 255, 255, 0.1);
-      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
       padding: 12px;
-      font-size: 0.94rem;
-      line-height: 1.4;
+      font-size: 0.93rem;
+      line-height: 1.45;
     }
 
     .verdict-sub strong {
       display: block;
       color: var(--hot-pink);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
       margin-bottom: 4px;
     }
 
-    .source-line { margin-top: 12px; font-size: 0.84rem; color: #ffd6ea; }
+    .source-line { margin-top: 12px; font-size: 0.82rem; color: #ffd6ea; }
     .source-line a { color: var(--yellow); font-weight: 700; }
-
-    .profile-badge {
-      display: inline-block;
-      background: var(--yellow);
-      border: 2px solid var(--ink);
-      padding: 4px 10px;
-      font-weight: 700;
-      font-size: 0.84rem;
-    }
 
     .quiz-option {
       display: block;
@@ -277,125 +290,183 @@
       background: #fff;
       color: var(--ink);
       margin-bottom: 8px;
-      box-shadow: 3px 3px 0 var(--ink);
     }
 
     .quiz-option.selected { background: var(--pink); color: #fff; }
     .q-block { margin-bottom: 14px; }
     .q-block p { font-weight: 700; margin-bottom: 8px; }
     .hidden { display: none; }
-    .status { font-size: 0.88rem; font-weight: 600; margin-top: 10px; color: #444; }
+    .status { font-size: 0.86rem; font-weight: 600; margin-top: 9px; color: var(--muted); }
 
-    /* Calendario Hair Routine */
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
+    /* Finestra / Modal Calendario Routine */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 18, 24, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
       align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-      flex-wrap: wrap;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
     }
 
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin-top: 10px;
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 9px 9px 0 var(--pink);
+      padding: 20px;
     }
 
-    .cal-dow { text-align: center; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 4px 0; }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 8px; gap: 8px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-dow { text-align: center; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
 
     .cal-day {
       border: 2px solid var(--ink);
+      border-radius: 10px;
       background: #fff;
-      min-height: 62px;
+      min-height: 58px;
       padding: 6px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
-    .cal-day.empty { background: transparent; border-style: dashed; opacity: 0.45; cursor: default; }
+    .cal-day.empty { background: #f8f5fa; border-style: dashed; opacity: 0.45; cursor: default; }
     .cal-day.today { outline: 3px solid var(--pink); }
     .cal-day.has-wash { background: var(--mint); }
     .cal-day.has-mask { background: var(--lilac); }
     .cal-day.has-wash.has-mask { background: linear-gradient(135deg, var(--mint) 50%, var(--lilac) 50%); }
+    .cal-dots { font-size: 0.68rem; font-weight: 700; }
 
-    .cal-dots { display: flex; gap: 3px; flex-wrap: wrap; font-size: 0.7rem; font-weight: 700; }
-
-    .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 600; margin-top: 10px; }
-    .legend span::before { content: "■ "; }
-    .leg-wash::before { color: #1f8a5b; }
-    .leg-mask::before { color: #7b3fe4; }
-    .leg-heat::before { color: var(--pink); }
-
-    .routine-checks {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    .routine-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 12px; }
     .check-item {
       border: 2px solid var(--ink);
-      background: #fff;
+      border-radius: 12px;
+      background: var(--soft-pink);
       padding: 9px 11px;
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
-
-    .footer-note { text-align: center; font-size: 0.84rem; font-weight: 600; margin-top: 20px; color: #333; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="badge-top">On Wednesdays we check the dew point</div><br />
-      <h1>Hair Burn Book</h1>
-      <p class="subtitle">Meteo, fasce orarie, cartina e calendario lavaggi.</p>
-    </header>
-
-    <!-- 1. POSIZIONE, MAPPA, METEO E FASCE ORARIE -->
-    <section class="card">
-      <div class="card-title">
-        <span>1. Dove sei &amp; a che ora esci?</span>
+    <div class="topbar">
+      <div class="brand">
+        <h1>Hair Burn Book</h1>
+        <span class="tagline">on wednesdays we check humidity</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-yellow btn-sm" id="openCalendarBtn">Calendario Routine</button>
         <button type="button" class="btn-white btn-sm" id="toggleApiBtn">Chiave Gemini</button>
       </div>
+    </div>
+
+    <!-- RICERCA + PROFILO RAPIDO -->
+    <section class="card">
       <div class="controls">
-        <input type="text" id="cityInput" placeholder="Scrivi una città (es. Milano, Roma, Londra...)" />
+        <input type="text" id="cityInput" placeholder="Cerca città (es. Monza, Milano, Roma...)" />
         <button type="button" id="searchBtn">Cerca</button>
-        <button type="button" class="btn-dark" id="geoBtn">Usa la mia posizione</button>
+        <button type="button" class="btn-dark" id="geoBtn">GPS</button>
       </div>
 
-      <div id="apiPanel" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 2px dashed #141115;">
-        <p style="font-size: 0.85rem; margin-bottom: 8px;">
-          Facoltativo: API Key di Google AI Studio (salvata solo nel tuo browser) per riscrivere i consigli reali con <strong>Gemini</strong>.
-        </p>
+      <div id="apiPanel" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--ink);">
         <div class="controls">
-          <input type="password" id="apiKeyInput" placeholder="AIza..." />
-          <button type="button" class="btn-yellow" id="saveApiBtn">Salva chiave</button>
+          <input type="password" id="apiKeyInput" placeholder="API Key Gemini (salvata solo qui)" />
+          <button type="button" class="btn-yellow btn-sm" id="saveApiBtn">Salva</button>
         </div>
       </div>
 
-      <div class="status" id="locationStatus">Cerca una città, usa il GPS oppure tocca un punto sulla mappa.</div>
-      <div id="map"></div>
+      <div class="status" id="locationStatus">Cerca una città, usa il GPS o clicca sulla mappa.</div>
 
-      <div class="metrics hidden" id="weatherMetrics">
-        <div class="metric-box"><div class="metric-label">Temperatura</div><div class="metric-val" id="mTemp">--°C</div></div>
-        <div class="metric-box"><div class="metric-label">Umidità</div><div class="metric-val" id="mHum">--%</div></div>
-        <div class="metric-box"><div class="metric-label">Punto di rugiada</div><div class="metric-val" id="mDew">--°C</div></div>
-        <div class="metric-box"><div class="metric-label">Vento / Pioggia</div><div class="metric-val" id="mWind">--</div></div>
+      <div class="controls" style="margin-top: 12px; justify-content: space-between;">
+        <div class="controls" id="quickHairBar">
+          <button type="button" class="btn-white btn-sm" data-hair="Riccio">Riccio</button>
+          <button type="button" class="btn-white btn-sm" data-hair="Mosso">Mosso</button>
+          <button type="button" class="btn-white btn-sm" data-hair="Liscio">Liscio</button>
+          <button type="button" class="btn-white btn-sm" id="toggleQuizBtn">Quiz</button>
+        </div>
+        <div class="controls">
+          <span class="pill" id="washAgeBadge">Lavaggio: --</span>
+          <div class="controls" id="toneBar">
+            <button type="button" class="btn-white btn-sm active" data-tone="plastics">Plastics</button>
+            <button type="button" class="btn-white btn-sm" data-tone="editor">Editor</button>
+            <button type="button" class="btn-white btn-sm" data-tone="diretto">Diretto</button>
+          </div>
+        </div>
       </div>
 
-      <div id="hourlySection" class="hidden" style="margin-top: 16px; padding-top: 14px; border-top: 2px dashed #141115;">
-        <div class="controls" style="justify-content: space-between;">
-          <strong style="font-size: 0.88rem; text-transform: uppercase;">Fascia oraria del verdetto:</strong>
+      <div id="quizArea" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 2px dashed var(--ink);">
+        <div class="q-block" data-q="forma">
+          <p>A. Come sono asciugati all'aria?</p>
+          <button type="button" class="quiz-option" data-val="Liscio">Lisci naturali</button>
+          <button type="button" class="quiz-option" data-val="Mosso">Mossi a "S"</button>
+          <button type="button" class="quiz-option" data-val="Riccio">Ricci o molto mossi</button>
+        </div>
+        <div class="q-block" data-q="umidita">
+          <p>B. Cosa succede con l'umidità?</p>
+          <button type="button" class="quiz-option" data-val="Crespo esplosivo">Si gonfiano / crespo</button>
+          <button type="button" class="quiz-option" data-val="Appiattimento">Perdono volume</button>
+          <button type="button" class="quiz-option" data-val="Elettrici">Si elettrizzano</button>
+        </div>
+        <div class="q-block" data-q="porosita">
+          <p>C. Tempi di asciugatura?</p>
+          <button type="button" class="quiz-option" data-val="Alta porosità">Rapida (alta porosità)</button>
+          <button type="button" class="quiz-option" data-val="Bassa porosità">Lenta (bassa porosità)</button>
+        </div>
+        <button type="button" class="btn-sm" id="saveQuizBtn">Salva profilo</button>
+      </div>
+    </section>
+
+    <!-- VERDETTO -->
+    <section class="verdict-box">
+      <div class="verdict-top">
+        <div class="score-pill" id="riskScore">RISCHIO CRESPO: -- / 10</div>
+        <div class="controls">
+          <button type="button" class="btn-white btn-sm" id="copyBtn">Copia</button>
+          <button type="button" class="btn-yellow btn-sm" id="rerollBtn">Nuovo verdetto</button>
+        </div>
+      </div>
+      <div class="verdict-text" id="verdictText">
+        Scegli una città o tocca la mappa per leggere il verdetto.
+      </div>
+      <div class="verdict-grid">
+        <div class="verdict-sub"><strong>Piega consigliata</strong><span id="verdictStyle">In attesa del meteo...</span></div>
+        <div class="verdict-sub"><strong>Tip pratico</strong><span id="verdictTip">In attesa del meteo...</span></div>
+      </div>
+      <div class="source-line" id="sourceLine"></div>
+    </section>
+
+    <!-- MAPPA + DATI + FASCE ORARIE -->
+    <section class="card">
+      <div class="grid-2">
+        <div id="map"></div>
+        <div class="metrics hidden" id="weatherMetrics">
+          <div class="metric-box"><div class="metric-label">Temperatura</div><div class="metric-val" id="mTemp">--°C</div></div>
+          <div class="metric-box"><div class="metric-label">Umidità</div><div class="metric-val" id="mHum">--%</div></div>
+          <div class="metric-box"><div class="metric-label">Punto rugiada</div><div class="metric-val" id="mDew">--°C</div></div>
+          <div class="metric-box"><div class="metric-label">Vento / Pioggia</div><div class="metric-val" id="mWind">--</div></div>
+        </div>
+      </div>
+
+      <div id="hourlySection" class="hidden" style="margin-top: 14px;">
+        <div class="card-head">
+          <span class="card-title">Fasce orarie</span>
           <div class="controls" id="slotBar">
             <button type="button" class="btn-white btn-sm active" data-slot="now">Adesso</button>
             <button type="button" class="btn-white btn-sm" data-slot="08:00">08:00</button>
@@ -404,127 +475,49 @@
           </div>
         </div>
         <div class="hourly-strip" id="hourlyStrip"></div>
-        <div class="window-banner" id="bestWindowBanner">Finestra salva-piega: in attesa dei dati orari...</div>
+        <div class="window-banner" id="bestWindowBanner">Finestra salva-piega: in attesa...</div>
       </div>
     </section>
+  </div>
 
-    <!-- 2. PROFILO, ESPOSIZIONE E TONO -->
-    <section class="card card-pink">
-      <div class="card-title">
-        <span>2. Che capello hai &amp; contesto</span>
-        <button type="button" class="btn-white btn-sm" id="toggleQuizBtn">Fai / Rifai il quiz</button>
-      </div>
-      <div id="profileSummary">
-        <span class="profile-badge" id="profileBadge">Nessun profilo salvato</span>
-        <span class="profile-badge" id="washAgeBadge">Ultimo lavaggio: --</span>
-        <p style="margin-top: 8px; font-size: 0.92rem;" id="profileDesc">
-          Scegli riccio, mosso o liscio qui sotto oppure fai il mini-quiz.
-        </p>
-      </div>
-
-      <div class="controls" id="quickHairBar" style="margin-top: 12px;">
-        <button type="button" class="btn-white btn-sm" data-hair="Riccio">Riccio</button>
-        <button type="button" class="btn-white btn-sm" data-hair="Mosso">Mosso</button>
-        <button type="button" class="btn-white btn-sm" data-hair="Liscio">Liscio</button>
-      </div>
-
-      <div class="controls" style="margin-top: 12px;">
-        <select id="exposureSelect" aria-label="Tempo all'aperto">
-          <option value="breve">Fuori pochi minuti (auto/metro)</option>
-          <option value="medio" selected>Fuori 15–30 min a piedi</option>
-          <option value="lungo">Fuori 1h+ / casco o cappuccio</option>
-        </select>
-        <div class="controls" id="toneBar">
-          <button type="button" class="btn-white btn-sm active" data-tone="plastics">Plastics</button>
-          <button type="button" class="btn-white btn-sm" data-tone="editor">Editor chic</button>
-          <button type="button" class="btn-white btn-sm" data-tone="diretto">Diretto</button>
+  <!-- FINESTRA A PARTE: CALENDARIO HAIR ROUTINE -->
+  <div class="modal-backdrop" id="calendarModal" role="dialog" aria-modal="true" aria-label="Calendario Hair Routine">
+    <div class="modal-panel">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Calendario Hair Routine</div>
+          <span class="pill" id="selectedDayLabel">Giorno: oggi</span>
         </div>
-      </div>
-
-      <div id="quizArea" class="hidden" style="margin-top: 16px;">
-        <div class="q-block" data-q="forma">
-          <p>A. Asciugati all'aria senza spazzola, come sono?</p>
-          <button type="button" class="quiz-option" data-val="Liscio">Lisci naturali (tipo 1)</button>
-          <button type="button" class="quiz-option" data-val="Mosso">Mossi a "S" (tipo 2)</button>
-          <button type="button" class="quiz-option" data-val="Riccio">Ricci o molto mossi (tipo 3/4)</button>
-        </div>
-        <div class="q-block" data-q="umidita">
-          <p>B. Appena c'è nebbia o umidità, che dramma succede?</p>
-          <button type="button" class="quiz-option" data-val="Crespo esplosivo">Si gonfiano e diventano crespi subito</button>
-          <button type="button" class="quiz-option" data-val="Appiattimento">Si afflosciano e perdono piega/volume</button>
-          <button type="button" class="quiz-option" data-val="Elettrici">Si elettrizzano o restano più o meno uguali</button>
-        </div>
-        <div class="q-block" data-q="porosita">
-          <p>C. Quanto ci mettono ad asciugarsi?</p>
-          <button type="button" class="quiz-option" data-val="Alta porosità">Un attimo (assorbono tutto subito)</button>
-          <button type="button" class="quiz-option" data-val="Bassa porosità">Una vita (l'acqua fatica a entrare/uscire)</button>
-        </div>
-        <button type="button" id="saveQuizBtn">Salva il mio profilo</button>
-      </div>
-    </section>
-
-    <!-- VERDETTO -->
-    <section class="verdict-box" id="verdictBox">
-      <div class="verdict-top">
-        <div class="score-pill" id="riskScore">RISCHIO CRESPO: -- / 10</div>
-        <div class="controls">
-          <button type="button" class="btn-white btn-sm" id="copyBtn">Copia verdetto</button>
-          <button type="button" class="btn-yellow btn-sm" id="rerollBtn">Nuovo verdetto</button>
-        </div>
-      </div>
-      <div class="verdict-text" id="verdictText">
-        Scegli una città o clicca un punto sulla mappa: il verdetto incrocia orario, umidità, giorni dal lavaggio e tempo fuori.
-      </div>
-      <div class="verdict-grid">
-        <div class="verdict-sub"><strong>Piega consigliata</strong><span id="verdictStyle">In attesa del meteo...</span></div>
-        <div class="verdict-sub"><strong>Tip pratico anti-dramma</strong><span id="verdictTip">In attesa del meteo...</span></div>
-      </div>
-      <div class="source-line" id="sourceLine"></div>
-    </section>
-
-    <!-- 3. HAIR ROUTINE & CALENDARIO -->
-    <section class="card">
-      <div class="card-title">
-        <span>3. Hair Routine &amp; Calendario lavaggi</span>
-        <span class="profile-badge" id="selectedDayLabel">Giorno selezionato: oggi</span>
+        <button type="button" class="btn-dark btn-sm" id="closeCalendarBtn">Chiudi</button>
       </div>
 
       <div class="controls" id="logActionBar">
-        <button type="button" class="btn-yellow btn-sm tag-btn" data-tag="wash">Segna Lavaggio</button>
-        <button type="button" class="btn-white btn-sm tag-btn" data-tag="mask">Maschera / Impacco</button>
+        <button type="button" class="btn-yellow btn-sm tag-btn" data-tag="wash">Lavaggio</button>
+        <button type="button" class="btn-white btn-sm tag-btn" data-tag="mask">Maschera</button>
         <button type="button" class="btn-white btn-sm tag-btn" data-tag="heat">Calore / Piastra</button>
-        <button type="button" class="btn-dark btn-sm" id="clearDayBtn">Pulisci giorno</button>
+        <button type="button" class="btn-white btn-sm" id="clearDayBtn">Pulisci</button>
       </div>
 
-      <div class="cal-header" style="margin-top: 14px;">
+      <div class="cal-header">
         <button type="button" class="btn-white btn-sm" id="prevMonthBtn">Mese prec.</button>
         <strong id="monthTitle">Mese</strong>
         <button type="button" class="btn-white btn-sm" id="nextMonthBtn">Mese succ.</button>
       </div>
 
       <div class="cal-grid" id="calendarGrid"></div>
-      <div class="legend">
-        <span class="leg-wash">Lavaggio</span>
-        <span class="leg-mask">Maschera</span>
-        <span class="leg-heat">Calore / Piastra</span>
-      </div>
 
       <div class="routine-checks" id="routineChecks">
         <label class="check-item"><input type="checkbox" data-step="termoprotettore" /> Termoprotettore</label>
         <label class="check-item"><input type="checkbox" data-step="leavein" /> Leave-in / crema</label>
         <label class="check-item"><input type="checkbox" data-step="olio" /> Olio punte / anti-crespo</label>
-        <label class="check-item"><input type="checkbox" data-step="elastico" /> Elastico morbido in borsa</label>
+        <label class="check-item"><input type="checkbox" data-step="elastico" /> Elastico morbido</label>
       </div>
 
       <div class="controls" style="margin-top: 12px;">
-        <input type="text" id="dayNoteInput" placeholder="Nota per questo giorno (es. refresh con acqua, taglio frangia...)" />
+        <input type="text" id="dayNoteInput" placeholder="Nota del giorno..." />
         <button type="button" class="btn-sm" id="saveNoteBtn">Salva nota</button>
       </div>
       <div class="status" id="dayNoteStatus"></div>
-    </section>
-
-    <div class="footer-note">
-      Creato con GitHub Pages · Leaflet · Open-Meteo (orario) · localStorage · Gemini (opzionale).
     </div>
   </div>
 
@@ -533,41 +526,46 @@
       {
         condizione: 'umidita',
         capelli: ['Riccio', 'Mosso'],
+        nota: 'Con aria carica di umidità la fibra assorbe acqua in fretta e tende ad aprirsi.',
         piega: 'Definizione morbida con raccolto parziale o treccia lenta.',
-        tip: 'Stendi un leave-in leggero e un gel/crema sigillante sui capelli umidi; evita di toccarli mentre asciugano.',
-        fonte: 'Guida L’Oréal Professionnel su crespo e umidità',
+        tip: 'Applica un leave-in leggero e un gel definente sui capelli umidi; evita di toccarli mentre asciugano.',
+        fonte: 'L’Oréal Professionnel',
         url: 'https://www.lorealprofessionnel.it/'
       },
       {
         condizione: 'umidita',
         capelli: ['Liscio'],
+        nota: 'L’umidità elevata fa gonfiare le radici e ammorbidisce la tenuta della piega.',
         piega: 'Liscio morbido raccolto sulla nuca o coda bassa pulita.',
-        tip: 'Usa uno spray termo-protettore anti-umidità e chiudi la piega con un getto di aria fredda.',
-        fonte: 'Consigli professionali Kérastase anti-umidità',
+        tip: 'Usa uno spray anti-umidità e chiudi con un getto di aria fredda.',
+        fonte: 'Kérastase',
         url: 'https://www.kerastase.it/'
       },
       {
         condizione: 'vento',
         capelli: ['Riccio', 'Mosso', 'Liscio'],
-        piega: 'Chignon basso, treccia laterale o mollettone pronto in borsa.',
-        tip: 'Applica una goccia di olio leggero sulle punte e usa un elastico in seta o tessuto morbido.',
-        fonte: 'Consigli hair stylist Davines',
+        nota: 'Le raffiche creano attrito continuo, nodi e ciocche ribelli.',
+        piega: 'Chignon basso o treccia laterale.',
+        tip: 'Una goccia di olio leggero sulle punte e un elastico in tessuto morbido.',
+        fonte: 'Davines',
         url: 'https://it.davines.com/'
       },
       {
         condizione: 'pioggia',
         capelli: ['Riccio', 'Mosso', 'Liscio'],
-        piega: 'Sleek bun ordinato o raccolto morbido sotto cappuccio/ombrello.',
-        tip: 'Sigilla le cuticole con un siero protettivo e non pettinare con forza i capelli umidi.',
-        fonte: 'Consigli professionali Garnier / Hair Care',
+        nota: 'Gocce e umidità insieme mettono KO la piega liscia in pochi minuti.',
+        piega: 'Sleek bun ordinato o raccolto morbido.',
+        tip: 'Sigilla le lunghezze con un siero protettivo e non spazzolare i capelli bagnati.',
+        fonte: 'Garnier',
         url: 'https://www.garnier.it/'
       },
       {
         condizione: 'stabile',
         capelli: ['Riccio', 'Mosso', 'Liscio'],
-        piega: 'Capelli sciolti valorizzando la tua texture naturale.',
-        tip: 'Pochi prodotti ma mirati: idratazione leggera sulle punte e niente eccessi che appesantiscono.',
-        fonte: 'Guide hair care Wella Professionals',
+        nota: 'Condizioni equilibrate: oggi l’aria non ti gioca contro.',
+        piega: 'Capelli sciolti sulla tua texture naturale.',
+        tip: 'Idratazione leggera sulle punte senza appesantire.',
+        fonte: 'Wella Professionals',
         url: 'https://www.wella.com/professional/it-IT/home'
       }
     ];
@@ -604,10 +602,7 @@
       toggleQuizBtn: document.getElementById('toggleQuizBtn'),
       quizArea: document.getElementById('quizArea'),
       saveQuizBtn: document.getElementById('saveQuizBtn'),
-      profileBadge: document.getElementById('profileBadge'),
       washAgeBadge: document.getElementById('washAgeBadge'),
-      profileDesc: document.getElementById('profileDesc'),
-      exposureSelect: document.getElementById('exposureSelect'),
       riskScore: document.getElementById('riskScore'),
       rerollBtn: document.getElementById('rerollBtn'),
       copyBtn: document.getElementById('copyBtn'),
@@ -615,6 +610,9 @@
       verdictStyle: document.getElementById('verdictStyle'),
       verdictTip: document.getElementById('verdictTip'),
       sourceLine: document.getElementById('sourceLine'),
+      calendarModal: document.getElementById('calendarModal'),
+      openCalendarBtn: document.getElementById('openCalendarBtn'),
+      closeCalendarBtn: document.getElementById('closeCalendarBtn'),
       selectedDayLabel: document.getElementById('selectedDayLabel'),
       monthTitle: document.getElementById('monthTitle'),
       calendarGrid: document.getElementById('calendarGrid'),
@@ -622,11 +620,13 @@
       dayNoteStatus: document.getElementById('dayNoteStatus')
     };
 
+    // Finestra modale calendario
+    els.openCalendarBtn.onclick = () => { els.calendarModal.classList.add('open'); renderCalendar(); syncSelectedDayUI(); };
+    els.closeCalendarBtn.onclick = () => els.calendarModal.classList.remove('open');
+    els.calendarModal.onclick = (e) => { if (e.target === els.calendarModal) els.calendarModal.classList.remove('open'); };
+
     function toDateKey(d) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function getLogs() { return JSON.parse(localStorage.getItem('hairRoutineLogs') || '{}'); }
@@ -642,10 +642,8 @@
     }
 
     function updateWashBadge() {
-      const days = daysSinceLastWash();
-      if (days === null) els.washAgeBadge.textContent = 'Ultimo lavaggio: --';
-      else if (days === 0) els.washAgeBadge.textContent = 'Lavaggio: oggi';
-      else els.washAgeBadge.textContent = `Giorno ${days + 1} dal lavaggio`;
+      const d = daysSinceLastWash();
+      els.washAgeBadge.textContent = d === null ? 'Lavaggio: --' : d === 0 ? 'Lavaggio: oggi' : `Giorno ${d + 1} dal lavaggio`;
     }
 
     function renderCalendar() {
@@ -659,33 +657,21 @@
       els.calendarGrid.innerHTML = '';
 
       ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'].forEach(d => {
-        const el = document.createElement('div');
-        el.className = 'cal-dow';
-        el.textContent = d;
-        els.calendarGrid.appendChild(el);
+        const el = document.createElement('div'); el.className = 'cal-dow'; el.textContent = d; els.calendarGrid.appendChild(el);
       });
-
       for (let i = 0; i < startDow; i++) {
-        const empty = document.createElement('div');
-        empty.className = 'cal-day empty';
-        els.calendarGrid.appendChild(empty);
+        const e = document.createElement('div'); e.className = 'cal-day empty'; els.calendarGrid.appendChild(e);
       }
-
       for (let day = 1; day <= lastDay.getDate(); day++) {
         const key = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const entry = logs[key] || { tags: [], checks: {}, note: '' };
+        const entry = logs[key] || { tags: [] };
         const cell = document.createElement('div');
         cell.className = 'cal-day';
         if (key === todayKey) cell.classList.add('today');
         if (entry.tags.includes('wash')) cell.classList.add('has-wash');
         if (entry.tags.includes('mask')) cell.classList.add('has-mask');
-        if (key === selectedDateKey) cell.style.boxShadow = '4px 4px 0 var(--ink)';
-
-        const dots = [];
-        if (entry.tags.includes('wash')) dots.push('LAV');
-        if (entry.tags.includes('mask')) dots.push('MASK');
-        if (entry.tags.includes('heat')) dots.push('CAL');
-
+        if (key === selectedDateKey) cell.style.boxShadow = '3px 3px 0 var(--ink)';
+        const dots = [entry.tags.includes('wash') ? 'LAV' : '', entry.tags.includes('mask') ? 'MASK' : '', entry.tags.includes('heat') ? 'CAL' : ''].filter(Boolean);
         cell.innerHTML = `<strong>${day}</strong><div class="cal-dots">${dots.join(' · ')}</div>`;
         cell.onclick = () => { selectedDateKey = key; syncSelectedDayUI(); renderCalendar(); };
         els.calendarGrid.appendChild(cell);
@@ -697,103 +683,68 @@
       const entry = logs[selectedDateKey] || { tags: [], checks: {}, note: '' };
       els.selectedDayLabel.textContent = `Giorno: ${selectedDateKey}`;
       els.dayNoteInput.value = entry.note || '';
-      els.dayNoteStatus.textContent = entry.note ? `Nota salvata: ${entry.note}` : 'Nessuna nota per questo giorno.';
+      els.dayNoteStatus.textContent = entry.note ? `Nota: ${entry.note}` : 'Nessuna nota per questo giorno.';
       document.querySelectorAll('#logActionBar .tag-btn').forEach(btn => btn.classList.toggle('active', entry.tags.includes(btn.dataset.tag)));
       document.querySelectorAll('#routineChecks input[type="checkbox"]').forEach(cb => { cb.checked = Boolean(entry.checks?.[cb.dataset.step]); });
     }
 
     document.querySelectorAll('#logActionBar .tag-btn').forEach(btn => {
       btn.onclick = () => {
-        const logs = getLogs();
-        const entry = logs[selectedDateKey] || { tags: [], checks: {}, note: '' };
+        const logs = getLogs(); const entry = logs[selectedDateKey] || { tags: [], checks: {}, note: '' };
         const tag = btn.dataset.tag;
         entry.tags = entry.tags.includes(tag) ? entry.tags.filter(t => t !== tag) : [...entry.tags, tag];
-        logs[selectedDateKey] = entry;
-        saveLogs(logs);
-        updateWashBadge();
-        syncSelectedDayUI();
-        renderCalendar();
+        logs[selectedDateKey] = entry; saveLogs(logs); updateWashBadge(); syncSelectedDayUI(); renderCalendar();
         if (currentWeather) generateVerdict();
       };
     });
 
     document.getElementById('clearDayBtn').onclick = () => {
-      const logs = getLogs();
-      delete logs[selectedDateKey];
-      saveLogs(logs);
-      updateWashBadge();
-      syncSelectedDayUI();
-      renderCalendar();
+      const logs = getLogs(); delete logs[selectedDateKey]; saveLogs(logs);
+      updateWashBadge(); syncSelectedDayUI(); renderCalendar();
     };
 
     document.querySelectorAll('#routineChecks input[type="checkbox"]').forEach(cb => {
       cb.onchange = () => {
-        const logs = getLogs();
-        const entry = logs[selectedDateKey] || { tags: [], checks: {}, note: '' };
-        entry.checks = entry.checks || {};
-        entry.checks[cb.dataset.step] = cb.checked;
-        logs[selectedDateKey] = entry;
-        saveLogs(logs);
+        const logs = getLogs(); const entry = logs[selectedDateKey] || { tags: [], checks: {}, note: '' };
+        entry.checks = entry.checks || {}; entry.checks[cb.dataset.step] = cb.checked;
+        logs[selectedDateKey] = entry; saveLogs(logs);
       };
     });
 
     document.getElementById('saveNoteBtn').onclick = () => {
-      const logs = getLogs();
-      const entry = logs[selectedDateKey] || { tags: [], checks: {}, note: '' };
-      entry.note = els.dayNoteInput.value.trim();
-      logs[selectedDateKey] = entry;
-      saveLogs(logs);
-      syncSelectedDayUI();
+      const logs = getLogs(); const entry = logs[selectedDateKey] || { tags: [], checks: {}, note: '' };
+      entry.note = els.dayNoteInput.value.trim(); logs[selectedDateKey] = entry; saveLogs(logs); syncSelectedDayUI();
     };
 
     document.getElementById('prevMonthBtn').onclick = () => { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderCalendar(); };
     document.getElementById('nextMonthBtn').onclick = () => { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderCalendar(); };
 
     // Mappa Leaflet
-    const map = L.map('map').setView([45.4642, 9.19], 6);
+    const map = L.map('map').setView([45.5845, 9.2744], 10);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
     let marker = null;
 
     function updateMap(lat, lon, label) {
-      map.setView([lat, lon], 10);
+      map.setView([lat, lon], 11);
       if (marker) marker.setLatLng([lat, lon]).bindPopup(label).openPopup();
       else marker = L.marker([lat, lon]).addTo(map).bindPopup(label).openPopup();
     }
 
     map.on('click', (e) => {
       const { lat, lng } = e.latlng;
-      currentCity = `Punto su mappa (${lat.toFixed(2)}, ${lng.toFixed(2)})`;
-      updateMap(lat, lng, currentCity);
-      fetchWeather(lat, lng);
+      currentCity = `Mappa (${lat.toFixed(2)}, ${lng.toFixed(2)})`;
+      updateMap(lat, lng, currentCity); fetchWeather(lat, lng);
     });
 
-    function pickRandom(list) { return list[Math.floor(Math.random() * list.length)]; }
-
-    function syncQuickHairButtons(forma) {
-      document.querySelectorAll('#quickHairBar button').forEach(btn => btn.classList.toggle('active', btn.dataset.hair === forma));
-    }
-
-    function syncToneButtons() {
-      document.querySelectorAll('#toneBar button').forEach(btn => btn.classList.toggle('active', btn.dataset.tone === currentTone));
-    }
+    function syncQuickHairButtons(forma) { document.querySelectorAll('#quickHairBar button[data-hair]').forEach(btn => btn.classList.toggle('active', btn.dataset.hair === forma)); }
+    function syncToneButtons() { document.querySelectorAll('#toneBar button').forEach(btn => btn.classList.toggle('active', btn.dataset.tone === currentTone)); }
 
     function loadSaved() {
       const savedProfile = localStorage.getItem('hairProfile');
-      if (savedProfile) {
-        const p = JSON.parse(savedProfile);
-        const forma = p.forma || 'Mosso';
-        const porosita = p.porosita || 'Alta porosità';
-        const umidita = p.umidita || 'Crespo esplosivo';
-        els.profileBadge.textContent = `${forma} · ${porosita}`;
-        els.profileDesc.textContent = `Reazione all'umidità: ${umidita}.`;
-        syncQuickHairButtons(forma);
-      }
+      if (savedProfile) syncQuickHairButtons(JSON.parse(savedProfile).forma || 'Mosso');
       const savedKey = localStorage.getItem('geminiApiKey');
       if (savedKey) els.apiKeyInput.value = savedKey;
-      syncToneButtons();
-      updateWashBadge();
-      syncSelectedDayUI();
-      renderCalendar();
+      syncToneButtons(); updateWashBadge();
     }
 
     document.querySelectorAll('#toneBar button').forEach(btn => {
@@ -804,91 +755,68 @@
       btn.onclick = () => {
         document.querySelectorAll('#slotBar button').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const slot = btn.dataset.slot;
         if (!hourlySeries.length) return;
-        if (slot === 'now') {
-          selectedHourIndex = 0;
-        } else {
-          const found = hourlySeries.findIndex(h => h.time.endsWith(`T${slot}`));
-          if (found !== -1) selectedHourIndex = found;
-        }
-        renderHourlyStrip();
-        applySelectedHourMetrics();
-        generateVerdict();
+        if (btn.dataset.slot === 'now') selectedHourIndex = 0;
+        else { const idx = hourlySeries.findIndex(h => h.time.endsWith(`T${btn.dataset.slot}`)); if (idx !== -1) selectedHourIndex = idx; }
+        renderHourlyStrip(); applySelectedHourMetrics(); generateVerdict();
       };
     });
 
-    els.exposureSelect.onchange = () => { if (currentWeather) generateVerdict(); };
     els.toggleApiBtn.onclick = () => els.apiPanel.classList.toggle('hidden');
-    els.saveApiBtn.onclick = () => {
-      localStorage.setItem('geminiApiKey', els.apiKeyInput.value.trim());
-      alert('Chiave salvata solo nel tuo browser!');
-      els.apiPanel.classList.add('hidden');
-      if (currentWeather) generateVerdict();
-    };
+    els.saveApiBtn.onclick = () => { localStorage.setItem('geminiApiKey', els.apiKeyInput.value.trim()); els.apiPanel.classList.add('hidden'); if (currentWeather) generateVerdict(); };
 
-    document.querySelectorAll('#quickHairBar button').forEach(btn => {
+    document.querySelectorAll('#quickHairBar button[data-hair]').forEach(btn => {
       btn.onclick = () => {
         const saved = JSON.parse(localStorage.getItem('hairProfile') || '{}');
         saved.forma = btn.dataset.hair;
-        saved.umidita = saved.umidita || 'Crespo esplosivo';
-        saved.porosita = saved.porosita || 'Alta porosità';
         localStorage.setItem('hairProfile', JSON.stringify(saved));
-        loadSaved();
+        syncQuickHairButtons(saved.forma);
         if (currentWeather) generateVerdict();
       };
     });
 
     els.toggleQuizBtn.onclick = () => els.quizArea.classList.toggle('hidden');
-
     document.querySelectorAll('.quiz-option').forEach(btn => {
       btn.onclick = () => {
         const block = btn.closest('.q-block');
-        const q = block.dataset.q;
         block.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
-        quizAnswers[q] = btn.dataset.val;
+        quizAnswers[block.dataset.q] = btn.dataset.val;
       };
     });
 
     els.saveQuizBtn.onclick = () => {
-      if (!quizAnswers.forma || !quizAnswers.umidita || !quizAnswers.porosita) { alert('Rispondi a tutte e 3 le domande, tesoro!'); return; }
+      if (!quizAnswers.forma || !quizAnswers.umidita || !quizAnswers.porosita) return;
       localStorage.setItem('hairProfile', JSON.stringify(quizAnswers));
-      loadSaved();
+      syncQuickHairButtons(quizAnswers.forma);
       els.quizArea.classList.add('hidden');
       if (currentWeather) generateVerdict();
     };
 
-    els.rerollBtn.onclick = () => { if (!currentWeather) { els.locationStatus.textContent = 'Prima scegli una città o clicca la mappa.'; return; } generateVerdict(); };
+    els.rerollBtn.onclick = () => { if (currentWeather) generateVerdict(); };
 
     els.copyBtn.onclick = async () => {
       const text = `${els.riskScore.textContent} — ${currentCity}\n${els.verdictText.textContent}\nPiega: ${els.verdictStyle.textContent}\nTip: ${els.verdictTip.textContent}`;
-      try { await navigator.clipboard.writeText(text); els.copyBtn.textContent = 'Copiato!'; setTimeout(() => (els.copyBtn.textContent = 'Copia verdetto'), 1600); }
-      catch { alert('Impossibile copiare automaticamente.'); }
+      try { await navigator.clipboard.writeText(text); els.copyBtn.textContent = 'Copiato!'; setTimeout(() => (els.copyBtn.textContent = 'Copia'), 1500); } catch {}
     };
 
     els.searchBtn.onclick = async () => {
-      const name = els.cityInput.value.trim();
-      if (!name) return;
+      const name = els.cityInput.value.trim(); if (!name) return;
       els.locationStatus.textContent = `Cerco "${name}"...`;
-      try {
-        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=it`);
-        const data = await res.json();
-        if (!data.results?.length) { els.locationStatus.textContent = 'Città non trovata. Riprova!'; return; }
-        const loc = data.results[0];
-        currentCity = `${loc.name}${loc.country ? ', ' + loc.country : ''}`;
-        updateMap(loc.latitude, loc.longitude, currentCity);
-        fetchWeather(loc.latitude, loc.longitude);
-      } catch { els.locationStatus.textContent = 'Errore durante la ricerca della città.'; }
+      const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=it`);
+      const data = await res.json();
+      if (!data.results?.length) { els.locationStatus.textContent = 'Città non trovata.'; return; }
+      const loc = data.results[0];
+      currentCity = `${loc.name}${loc.country ? ', ' + loc.country : ''}`;
+      updateMap(loc.latitude, loc.longitude, currentCity); fetchWeather(loc.latitude, loc.longitude);
     };
 
     els.geoBtn.onclick = () => {
-      if (!navigator.geolocation) { els.locationStatus.textContent = 'Geolocalizzazione non supportata.'; return; }
-      els.locationStatus.textContent = 'Sto leggendo la tua posizione...';
-      navigator.geolocation.getCurrentPosition(
-        pos => { currentCity = 'La tua posizione'; updateMap(pos.coords.latitude, pos.coords.longitude, currentCity); fetchWeather(pos.coords.latitude, pos.coords.longitude); },
-        () => { els.locationStatus.textContent = 'Permesso negato: scrivi una città o clicca la mappa.'; }
-      );
+      navigator.geolocation?.getCurrentPosition(pos => {
+        currentCity = 'La tua posizione';
+        updateMap(pos.coords.latitude, pos.coords.longitude, currentCity);
+        fetchWeather(pos.coords.latitude, pos.coords.longitude);
+      });
     };
 
     function renderHourlyStrip() {
@@ -896,147 +824,93 @@
       hourlySeries.forEach((item, idx) => {
         const chip = document.createElement('div');
         chip.className = 'hour-chip' + (idx === selectedHourIndex ? ' active' : '');
-        const hh = item.time.slice(11, 16);
-        chip.innerHTML = `<strong>${hh}</strong><div class="h-hum">Umid. ${item.hum}%</div><div class="h-sub">${Math.round(item.temp)}°C · ${item.pop}% pioggia</div>`;
+        chip.innerHTML = `<strong>${item.time.slice(11, 16)}</strong><div class="h-hum">${item.hum}%</div><div class="h-sub">${Math.round(item.temp)}° · ${item.pop}%</div>`;
         chip.onclick = () => {
           document.querySelectorAll('#slotBar button').forEach(b => b.classList.remove('active'));
-          selectedHourIndex = idx;
-          renderHourlyStrip();
-          applySelectedHourMetrics();
-          generateVerdict();
+          selectedHourIndex = idx; renderHourlyStrip(); applySelectedHourMetrics(); generateVerdict();
         };
         els.hourlyStrip.appendChild(chip);
       });
-
       const best = [...hourlySeries].sort((a, b) => (a.hum + a.pop * 0.5 + a.wind * 0.4) - (b.hum + b.pop * 0.5 + b.wind * 0.4))[0];
-      if (best) {
-        els.bestWindowBanner.textContent = `Finestra salva-piega nelle prossime ore: intorno alle ${best.time.slice(11, 16)} (umidità ${best.hum}%, pioggia ${best.pop}%).`;
-      }
+      if (best) els.bestWindowBanner.textContent = `Finestra salva-piega: ${best.time.slice(11, 16)} (${best.hum}% umidità, ${best.pop}% pioggia)`;
     }
 
     function applySelectedHourMetrics() {
-      const h = hourlySeries[selectedHourIndex];
-      if (!h) return;
-      currentWeather = {
-        temperature_2m: h.temp,
-        relative_humidity_2m: h.hum,
-        dew_point_2m: h.dew,
-        wind_gusts_10m: h.wind,
-        precipitation: h.pop >= 50 ? 1 : 0,
-        timeLabel: h.time.slice(11, 16)
-      };
+      const h = hourlySeries[selectedHourIndex]; if (!h) return;
+      currentWeather = { temperature_2m: h.temp, relative_humidity_2m: h.hum, dew_point_2m: h.dew, wind_gusts_10m: h.wind, precipitation: h.pop >= 50 ? 1 : 0, timeLabel: h.time.slice(11, 16) };
       els.weatherMetrics.classList.remove('hidden');
       els.mTemp.textContent = `${Math.round(h.temp)}°C`;
       els.mHum.textContent = `${h.hum}%`;
       els.mDew.textContent = `${Math.round(h.dew)}°C`;
-      els.mWind.textContent = `${Math.round(h.wind)} km/h · ${h.pop}%`;
+      els.mWind.textContent = `${Math.round(h.wind)} · ${h.pop}%`;
     }
 
     async function fetchWeather(lat, lon) {
-      els.locationStatus.textContent = `Leggo meteo e fasce orarie per ${currentCity}...`;
+      els.locationStatus.textContent = `Aggiorno ${currentCity}...`;
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,dew_point_2m,wind_gusts_10m,precipitation&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,wind_gusts_10m,precipitation_probability&forecast_days=2&timezone=auto`;
-      const res = await fetch(url);
-      const data = await res.json();
-
+      const data = await (await fetch(url)).json();
       const nowIso = data.current.time.slice(0, 13);
-      let startIdx = data.hourly.time.findIndex(t => t.startsWith(nowIso));
-      if (startIdx === -1) startIdx = 0;
+      let startIdx = data.hourly.time.findIndex(t => t.startsWith(nowIso)); if (startIdx === -1) startIdx = 0;
 
       hourlySeries = data.hourly.time.slice(startIdx, startIdx + 18).map((t, i) => ({
-        time: t,
-        temp: data.hourly.temperature_2m[startIdx + i],
-        hum: data.hourly.relative_humidity_2m[startIdx + i],
-        dew: data.hourly.dew_point_2m[startIdx + i],
-        wind: data.hourly.wind_gusts_10m[startIdx + i],
+        time: t, temp: data.hourly.temperature_2m[startIdx + i], hum: data.hourly.relative_humidity_2m[startIdx + i],
+        dew: data.hourly.dew_point_2m[startIdx + i], wind: data.hourly.wind_gusts_10m[startIdx + i],
         pop: data.hourly.precipitation_probability[startIdx + i] ?? 0
       }));
 
       selectedHourIndex = 0;
       document.querySelectorAll('#slotBar button').forEach(b => b.classList.toggle('active', b.dataset.slot === 'now'));
       els.hourlySection.classList.remove('hidden');
-      els.locationStatus.textContent = `Meteo live per: ${currentCity}`;
-
-      renderHourlyStrip();
-      applySelectedHourMetrics();
-      generateVerdict();
+      els.locationStatus.textContent = `${currentCity}`;
+      renderHourlyStrip(); applySelectedHourMetrics(); generateVerdict();
     }
 
     function pickTipFromDB(forma, hum, dew, wind, rain) {
-      let cond = 'stabile';
-      if (rain > 0) cond = 'pioggia';
-      else if (wind >= 25) cond = 'vento';
-      else if (hum >= 70 || dew >= 14) cond = 'umidita';
+      const cond = rain > 0 ? 'pioggia' : wind >= 25 ? 'vento' : (hum >= 70 || dew >= 14) ? 'umidita' : 'stabile';
       const matches = HAIR_TIPS_DB.filter(t => t.condizione === cond && t.capelli.includes(forma));
-      return matches.length ? pickRandom(matches) : HAIR_TIPS_DB[HAIR_TIPS_DB.length - 1];
-    }
-
-    function formatToneText(base, city, timeLabel, hum, wind, days, exp) {
-      const washCtx = days === null ? '' : days >= 2 ? ` (giorno ${days + 1} dal lavaggio)` : ' (lavaggio fresco)';
-      const expCtx = exp === 'lungo' ? ' · Piano B pronto se c’è casco/cappuccio.' : '';
-      if (currentTone === 'diretto') return `${base} ${city} ore ${timeLabel}: umidità ${hum}%, raffiche ${Math.round(wind)} km/h${washCtx}.${expCtx}`;
-      if (currentTone === 'editor') return `Nota per ${city} (${timeLabel})${washCtx}: ${base.toLowerCase()} Umidità ${hum}%, vento ${Math.round(wind)} km/h.${expCtx}`;
-      return `Burn Book (${city} ore ${timeLabel}${washCtx}): ${base} Con ${hum}% di umidità e ${Math.round(wind)} km/h di raffiche, non fare finta di niente.${expCtx}`;
+      return matches[Math.floor(Math.random() * matches.length)] || HAIR_TIPS_DB[HAIR_TIPS_DB.length - 1];
     }
 
     async function generateVerdict() {
-      const saved = JSON.parse(localStorage.getItem('hairProfile') || '{}');
-      const profile = { forma: saved.forma || 'Mosso', umidita: saved.umidita || 'Crespo esplosivo', porosita: saved.porosita || 'Alta porosità' };
-
-      const hum = currentWeather.relative_humidity_2m;
-      const dew = currentWeather.dew_point_2m;
-      const wind = currentWeather.wind_gusts_10m;
-      const rain = currentWeather.precipitation;
-      const timeLabel = currentWeather.timeLabel || 'ora';
+      const forma = JSON.parse(localStorage.getItem('hairProfile') || '{}').forma || 'Mosso';
+      const { relative_humidity_2m: hum, dew_point_2m: dew, wind_gusts_10m: wind, precipitation: rain, timeLabel } = currentWeather;
       const days = daysSinceLastWash();
-      const exp = els.exposureSelect.value;
 
       let score = 2;
-      if (hum > 70) score += 2;
-      if (hum > 85) score += 2;
-      if (dew >= 14) score += 2;
-      if (wind > 25) score += 1;
-      if (rain > 0) score += 2;
-      if (exp === 'lungo') score += 1;
+      if (hum > 70) score += 2; if (hum > 85) score += 2; if (dew >= 14) score += 2; if (wind > 25) score += 1; if (rain > 0) score += 2;
       score = Math.min(10, score);
 
-      const chosen = pickTipFromDB(profile.forma, hum, dew, wind, rain);
+      const chosen = pickTipFromDB(forma, hum, dew, wind, rain);
       const apiKey = localStorage.getItem('geminiApiKey');
 
       if (apiKey) {
-        els.verdictText.textContent = 'Aggiorno il verdetto con Gemini...';
         try {
-          const prompt = `Tono: ${currentTone}. Riformula questo consiglio reale senza inventare tecniche nuove.
-Città: ${currentCity}, ore ${timeLabel}. Umidità: ${hum}%, rugiada: ${dew}°C, raffiche: ${wind} km/h, pioggia: ${rain}.
-Capelli: ${profile.forma}, giorni dal lavaggio: ${days ?? 'n/d'}, esposizione: ${exp}.
-Base: "${chosen.tip}" | Piega: "${chosen.piega}".
-Rispondi SOLO con JSON valido: {"verdetto":"...","piega":"...","tip":"..."}`;
-
+          const prompt = `Tono: ${currentTone}. Scrivi SOLO una frase breve per il verdetto (SENZA ripetere la piega consigliata) e un tip pratico basato su: "${chosen.tip}". Dati: ${currentCity} ore ${timeLabel}, umidità ${hum}%, vento ${Math.round(wind)} km/h, giorni lavaggio ${days ?? 'n/d'}. JSON: {"verdetto":"...","piega":"...","tip":"..."}`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const raw = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+          const raw = (await res.json()).candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
           const parsed = JSON.parse(raw);
-
-          els.locationStatus.textContent = `Meteo live: ${currentCity} (${timeLabel}) · Gemini`;
-          els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10 (${timeLabel})`;
+          els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10 · ${timeLabel}`;
           els.verdictText.textContent = parsed.verdetto;
           els.verdictStyle.textContent = parsed.piega;
           els.verdictTip.textContent = parsed.tip;
-          els.sourceLine.innerHTML = `Ispirato a: <a href="${chosen.url}" target="_blank" rel="noopener">${chosen.fonte}</a>`;
+          els.sourceLine.innerHTML = `Fonte: <a href="${chosen.url}" target="_blank" rel="noopener">${chosen.fonte}</a>`;
           return;
         } catch (err) {
-          els.locationStatus.textContent = `Meteo live: ${currentCity} (Gemini: ${err.message} — uso archivio locale)`;
+          els.locationStatus.textContent = `${currentCity} (Gemini: ${err.message})`;
         }
       }
 
-      const extraTip = days !== null && days >= 2 ? ' Evita oli pesanti sulle radici: meglio solo sulle punte o shampoo secco mirato.' : '';
-      els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10 (${timeLabel})`;
-      els.verdictText.textContent = formatToneText(chosen.piega, currentCity, timeLabel, hum, wind, days, exp);
+      const washTxt = days === null ? '' : days >= 2 ? ` · giorno ${days + 1} dal lavaggio` : ' · lavaggio fresco';
+      const prefix = currentTone === 'editor' ? 'Editor' : currentTone === 'diretto' ? 'Sintesi' : 'Burn Book';
+
+      els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10 · ${timeLabel}`;
+      els.verdictText.textContent = `${prefix} (${currentCity}, ${timeLabel}${washTxt}): ${chosen.nota} Umidità ${hum}%, raffiche ${Math.round(wind)} km/h.`;
       els.verdictStyle.textContent = chosen.piega;
-      els.verdictTip.textContent = chosen.tip + extraTip;
-      els.sourceLine.innerHTML = `Fonte di riferimento: <a href="${chosen.url}" target="_blank" rel="noopener">${chosen.fonte}</a>`;
+      els.verdictTip.textContent = chosen.tip + (days !== null && days >= 2 ? ' Evita oli pesanti sulle radici.' : '');
+      els.sourceLine.innerHTML = `Fonte: <a href="${chosen.url}" target="_blank" rel="noopener">${chosen.fonte}</a>`;
     }
 
     loadSaved();
