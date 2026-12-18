@@ -10,7 +10,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
-      --pink: #ff1493;
+      --pink: #ff2a85;
       --hot-pink: #ff5ab5;
       --soft-pink: #fff0f7;
       --ink: #151218;
@@ -26,7 +26,7 @@
     body {
       font-family: 'Space Grotesk', sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, rgba(255, 20, 147, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 10%, rgba(255, 42, 133, 0.14), transparent 36%),
         radial-gradient(circle at 88% 8%, rgba(255, 230, 77, 0.28), transparent 34%),
         var(--soft-pink);
       color: var(--ink);
@@ -163,6 +163,47 @@
       z-index: 1;
     }
 
+    /* Marker Leaflet custom in CSS/HTML puro */
+    .hair-pin-wrapper {
+      background: transparent;
+      border: none;
+    }
+
+    .hair-pin {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--pink);
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(21, 18, 24, 0.35), 0 0 0 2px rgba(255, 42, 133, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hair-pin::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 42, 133, 0.45);
+      animation: pinPulse 2.2s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .hair-pin-core {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    @keyframes pinPulse {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
     .metrics {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -233,6 +274,30 @@
       box-shadow: 7px 7px 0 var(--pink);
       padding: 22px;
       margin-bottom: 18px;
+    }
+
+    .verdict-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .fetch-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--pink);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      box-shadow: 0 0 0 2px var(--pink);
     }
 
     .verdict-top {
@@ -435,6 +500,9 @@
 
     <!-- VERDETTO -->
     <section class="verdict-box">
+      <div class="verdict-header">
+        <span class="fetch-badge" id="fetchBadge">LIVELLO FETCH: --/10 — IN ATTESA DEL BURN BOOK</span>
+      </div>
       <div class="verdict-top">
         <div class="score-pill" id="riskScore">RISCHIO CRESPO: -- / 10</div>
         <div class="controls">
@@ -522,53 +590,13 @@
   </div>
 
   <script>
-    const HAIR_TIPS_DB = [
-      {
-        condizione: 'umidita',
-        capelli: ['Riccio', 'Mosso'],
-        nota: 'Con aria carica di umidità la fibra assorbe acqua in fretta e tende ad aprirsi.',
-        piega: 'Definizione morbida con raccolto parziale o treccia lenta.',
-        tip: 'Applica un leave-in leggero e un gel definente sui capelli umidi; evita di toccarli mentre asciugano.',
-        fonte: 'L’Oréal Professionnel',
-        url: 'https://www.lorealprofessionnel.it/'
-      },
-      {
-        condizione: 'umidita',
-        capelli: ['Liscio'],
-        nota: 'L’umidità elevata fa gonfiare le radici e ammorbidisce la tenuta della piega.',
-        piega: 'Liscio morbido raccolto sulla nuca o coda bassa pulita.',
-        tip: 'Usa uno spray anti-umidità e chiudi con un getto di aria fredda.',
-        fonte: 'Kérastase',
-        url: 'https://www.kerastase.it/'
-      },
-      {
-        condizione: 'vento',
-        capelli: ['Riccio', 'Mosso', 'Liscio'],
-        nota: 'Le raffiche creano attrito continuo, nodi e ciocche ribelli.',
-        piega: 'Chignon basso o treccia laterale.',
-        tip: 'Una goccia di olio leggero sulle punte e un elastico in tessuto morbido.',
-        fonte: 'Davines',
-        url: 'https://it.davines.com/'
-      },
-      {
-        condizione: 'pioggia',
-        capelli: ['Riccio', 'Mosso', 'Liscio'],
-        nota: 'Gocce e umidità insieme mettono KO la piega liscia in pochi minuti.',
-        piega: 'Sleek bun ordinato o raccolto morbido.',
-        tip: 'Sigilla le lunghezze con un siero protettivo e non spazzolare i capelli bagnati.',
-        fonte: 'Garnier',
-        url: 'https://www.garnier.it/'
-      },
-      {
-        condizione: 'stabile',
-        capelli: ['Riccio', 'Mosso', 'Liscio'],
-        nota: 'Condizioni equilibrate: oggi l’aria non ti gioca contro.',
-        piega: 'Capelli sciolti sulla tua texture naturale.',
-        tip: 'Idratazione leggera sulle punte senza appesantire.',
-        fonte: 'Wella Professionals',
-        url: 'https://www.wella.com/professional/it-IT/home'
-      }
-    ];
+    const HAIR_SOURCES = {
+      fog_cold: { fonte: 'L’Oréal Professionnel', url: 'https://www.lorealprofessionnel.it/' },
+      humid_heat: { fonte: 'Kérastase', url: 'https://www.kerastase.it/' },
+      dry_cold: { fonte: 'Davines', url: 'https://it.davines.com/' },
+      ideal: { fonte: 'Wella Professionals', url: 'https://www.wella.com/professional/it-IT/home' },
+      rain: { fonte: 'Garnier', url: 'https://www.garnier.it/' }
+    };
 
     let currentWeather = null;
     let hourlySeries = [];
@@ -603,6 +631,7 @@
       quizArea: document.getElementById('quizArea'),
       saveQuizBtn: document.getElementById('saveQuizBtn'),
       washAgeBadge: document.getElementById('washAgeBadge'),
+      fetchBadge: document.getElementById('fetchBadge'),
       riskScore: document.getElementById('riskScore'),
       rerollBtn: document.getElementById('rerollBtn'),
       copyBtn: document.getElementById('copyBtn'),
@@ -719,15 +748,22 @@
     document.getElementById('prevMonthBtn').onclick = () => { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderCalendar(); };
     document.getElementById('nextMonthBtn').onclick = () => { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderCalendar(); };
 
-    // Mappa Leaflet
+    // Mappa Leaflet con L.divIcon custom (nessuna dipendenza PNG esterna)
     const map = L.map('map').setView([45.5845, 9.2744], 10);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
+    const hairDivIcon = L.divIcon({
+      className: 'hair-pin-wrapper',
+      html: '<div class="hair-pin"><span class="hair-pin-core"></span></div>',
+      iconSize: [30, 30],
+      iconAnchor: [15, 15],
+      popupAnchor: [0, -16]
+    });
     let marker = null;
 
     function updateMap(lat, lon, label) {
       map.setView([lat, lon], 11);
       if (marker) marker.setLatLng([lat, lon]).bindPopup(label).openPopup();
-      else marker = L.marker([lat, lon]).addTo(map).bindPopup(label).openPopup();
+      else marker = L.marker([lat, lon], { icon: hairDivIcon }).addTo(map).bindPopup(label).openPopup();
     }
 
     map.on('click', (e) => {
@@ -796,7 +832,7 @@
     els.rerollBtn.onclick = () => { if (currentWeather) generateVerdict(); };
 
     els.copyBtn.onclick = async () => {
-      const text = `${els.riskScore.textContent} — ${currentCity}\n${els.verdictText.textContent}\nPiega: ${els.verdictStyle.textContent}\nTip: ${els.verdictTip.textContent}`;
+      const text = `${els.fetchBadge.textContent}\n${els.riskScore.textContent} — ${currentCity}\n${els.verdictText.textContent}\nPiega: ${els.verdictStyle.textContent}\nTip: ${els.verdictTip.textContent}`;
       try { await navigator.clipboard.writeText(text); els.copyBtn.textContent = 'Copiato!'; setTimeout(() => (els.copyBtn.textContent = 'Copia'), 1500); } catch {}
     };
 
@@ -837,7 +873,15 @@
 
     function applySelectedHourMetrics() {
       const h = hourlySeries[selectedHourIndex]; if (!h) return;
-      currentWeather = { temperature_2m: h.temp, relative_humidity_2m: h.hum, dew_point_2m: h.dew, wind_gusts_10m: h.wind, precipitation: h.pop >= 50 ? 1 : 0, timeLabel: h.time.slice(11, 16) };
+      currentWeather = {
+        temperature_2m: h.temp,
+        relative_humidity_2m: h.hum,
+        dew_point_2m: h.dew,
+        wind_gusts_10m: h.wind,
+        precipitation_probability: h.pop,
+        precipitation: h.pop >= 50 ? 1 : 0,
+        timeLabel: h.time.slice(11, 16)
+      };
       els.weatherMetrics.classList.remove('hidden');
       els.mTemp.textContent = `${Math.round(h.temp)}°C`;
       els.mHum.textContent = `${h.hum}%`;
@@ -865,38 +909,121 @@
       renderHourlyStrip(); applySelectedHourMetrics(); generateVerdict();
     }
 
-    function pickTipFromDB(forma, hum, dew, wind, rain) {
-      const cond = rain > 0 ? 'pioggia' : wind >= 25 ? 'vento' : (hum >= 70 || dew >= 14) ? 'umidita' : 'stabile';
-      const matches = HAIR_TIPS_DB.filter(t => t.condizione === cond && t.capelli.includes(forma));
-      return matches[Math.floor(Math.random() * matches.length)] || HAIR_TIPS_DB[HAIR_TIPS_DB.length - 1];
+    function evaluateHairWeather(humidity, dewPoint, pop, wind, forma) {
+      const isRainHigh = (pop ?? 0) >= 60;
+
+      if (humidity >= 85 && dewPoint < 10) {
+        const risk = isRainHigh ? 'alto' : 'medio';
+        return {
+          key: 'fog_cold',
+          score: isRainHigh ? 8 : 6,
+          risk,
+          diagnostico: isRainHigh
+            ? 'Nebbia densa e probabilità di pioggia alta: il rischio è la condensa e le gocce che smontano la piega.'
+            : 'Umidità da freddo e nebbia: il rischio è la condensa e la pioggerella che smontano la piega, non l’afa.',
+          piega: 'Raccolti morbidi, trecce o protezione fisica con cappuccio o sciarpa in seta.',
+          tip: 'Sigilla le lunghezze contro la condensa e limita i tocchi all’aperto.',
+          source: HAIR_SOURCES.fog_cold
+        };
+      }
+
+      if (dewPoint >= 15) {
+        return {
+          key: 'humid_heat',
+          score: isRainHigh ? 10 : 9,
+          risk: 'alto',
+          diagnostico: 'Punto di rugiada elevato: rischio massimo che il capello assorba acqua dall’aria e si gonfi.',
+          piega: forma === 'Liscio'
+            ? 'Chignon basso compatto o coda levigata con tenuta mirata.'
+            : 'Raccolto morbido o definizione controllata con poca esposizione.',
+          tip: 'Prodotti anti-umidità filmanti, gel definenti, zero umettanti (niente glicerina alta) e asciugatura completa con aria fredda finale.',
+          source: HAIR_SOURCES.humid_heat
+        };
+      }
+
+      if (dewPoint < 5 && humidity < 60) {
+        return {
+          key: 'dry_cold',
+          score: isRainHigh ? 6 : 4,
+          risk: isRainHigh ? 'medio' : 'basso',
+          diagnostico: 'Aria fredda e secca: rischio secchezza ed effetto elettrostatico sulle lunghezze.',
+          piega: 'Piega morbida o semiraccolto per ridurre lo sfregamento.',
+          tip: 'Oli leggeri, leave-in idratanti e pettini antistatici.',
+          source: HAIR_SOURCES.dry_cold
+        };
+      }
+
+      if (dewPoint >= 10 && dewPoint <= 14) {
+        const risk = isRainHigh ? 'medio' : 'basso';
+        return {
+          key: 'ideal',
+          score: isRainHigh ? 6 : 2,
+          risk,
+          diagnostico: isRainHigh
+            ? 'Punto di rugiada nella zona ideale, ma occhio alla probabilità di pioggia in arrivo.'
+            : 'Zona ideale per i capelli: bassa probabilità di crespo e tenuta naturale.',
+          piega: isRainHigh ? 'Semiraccolto pratico con ombrello a portata.' : 'Piega libera, sciolti o onde naturali.',
+          tip: isRainHigh ? 'Tieni un siero protettivo in borsa per l’eventuale scroscio.' : 'Mantenimento leggero senza appesantire.',
+          source: HAIR_SOURCES.ideal
+        };
+      }
+
+      // Fascia ponte (es. 5°C <= dewPoint < 10°C con umidità < 85%, oppure dewPoint > 14 e < 15)
+      const risk = (isRainHigh || humidity >= 75 || wind >= 28) ? 'medio' : 'basso';
+      return {
+        key: isRainHigh ? 'rain' : 'ideal',
+        score: isRainHigh ? 8 : (risk === 'medio' ? 6 : 3),
+        risk,
+        diagnostico: isRainHigh
+          ? 'Probabilità di pioggia sostenuta: meglio proteggere la piega prima di uscire.'
+          : 'Condizioni intermedie: controlla vento e umidità se resti fuori a lungo.',
+        piega: isRainHigh ? 'Raccolto ordinato o treccia protetta.' : 'Piega morbida o semiraccolto.',
+        tip: isRainHigh ? 'Barriera leggera sulle punte e niente piastra a vista.' : 'Leave-in leggero e controllo delle punte.',
+        source: isRainHigh ? HAIR_SOURCES.rain : HAIR_SOURCES.ideal
+      };
+    }
+
+    function buildFetchBadge(risk, isRainHigh) {
+      const isWednesday = new Date().getDay() === 3;
+      let base = 'LIVELLO FETCH: 6/10 — OCCHIO ALL\'UMIDITÀ, TESORO';
+      if (risk === 'alto' || isRainHigh) {
+        base = 'LIVELLO FETCH: 2/10 — NON È FETCH, METTI IL CAPPUCCIO';
+      } else if (risk === 'basso') {
+        base = 'LIVELLO FETCH: 10/10 — HAIR DAY APPROVATO DALLE PLASTICS';
+      }
+      return isWednesday ? `${base} · È MERCOLEDÌ: INDOSSIAMO IL ROSA (E UN SIERO ANTI-CRESPO)` : base;
     }
 
     async function generateVerdict() {
       const forma = JSON.parse(localStorage.getItem('hairProfile') || '{}').forma || 'Mosso';
-      const { relative_humidity_2m: hum, dew_point_2m: dew, wind_gusts_10m: wind, precipitation: rain, timeLabel } = currentWeather;
+      const {
+        relative_humidity_2m: hum,
+        dew_point_2m: dew,
+        wind_gusts_10m: wind,
+        precipitation_probability: pop,
+        timeLabel
+      } = currentWeather;
       const days = daysSinceLastWash();
+      const isRainHigh = (pop ?? 0) >= 60;
 
-      let score = 2;
-      if (hum > 70) score += 2; if (hum > 85) score += 2; if (dew >= 14) score += 2; if (wind > 25) score += 1; if (rain > 0) score += 2;
-      score = Math.min(10, score);
+      const evalResult = evaluateHairWeather(hum, dew, pop, wind, forma);
+      els.fetchBadge.textContent = buildFetchBadge(evalResult.risk, isRainHigh);
 
-      const chosen = pickTipFromDB(forma, hum, dew, wind, rain);
       const apiKey = localStorage.getItem('geminiApiKey');
-
       if (apiKey) {
         try {
-          const prompt = `Tono: ${currentTone}. Scrivi SOLO una frase breve per il verdetto (SENZA ripetere la piega consigliata) e un tip pratico basato su: "${chosen.tip}". Dati: ${currentCity} ore ${timeLabel}, umidità ${hum}%, vento ${Math.round(wind)} km/h, giorni lavaggio ${days ?? 'n/d'}. JSON: {"verdetto":"...","piega":"...","tip":"..."}`;
+          const prompt = `Tono: ${currentTone}. Scrivi SOLO una frase breve per il verdetto (SENZA ripetere la piega consigliata) e un tip pratico coerente con questa regola: "${evalResult.tip}". Dati: ${currentCity} ore ${timeLabel}, umidità ${hum}%, rugiada ${dew.toFixed(1)}°C, pioggia ${pop}%, vento ${Math.round(wind)} km/h, giorni lavaggio ${days ?? 'n/d'}. JSON: {"verdetto":"...","piega":"...","tip":"..."}`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const raw = (await res.json()).candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
           const parsed = JSON.parse(raw);
-          els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10 · ${timeLabel}`;
+          els.riskScore.textContent = `RISCHIO CRESPO: ${evalResult.score} / 10 · ${timeLabel}`;
           els.verdictText.textContent = parsed.verdetto;
           els.verdictStyle.textContent = parsed.piega;
           els.verdictTip.textContent = parsed.tip;
-          els.sourceLine.innerHTML = `Fonte: <a href="${chosen.url}" target="_blank" rel="noopener">${chosen.fonte}</a>`;
+          els.sourceLine.innerHTML = `Fonte: <a href="${evalResult.source.url}" target="_blank" rel="noopener">${evalResult.source.fonte}</a>`;
           return;
         } catch (err) {
           els.locationStatus.textContent = `${currentCity} (Gemini: ${err.message})`;
@@ -906,11 +1033,11 @@
       const washTxt = days === null ? '' : days >= 2 ? ` · giorno ${days + 1} dal lavaggio` : ' · lavaggio fresco';
       const prefix = currentTone === 'editor' ? 'Editor' : currentTone === 'diretto' ? 'Sintesi' : 'Burn Book';
 
-      els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10 · ${timeLabel}`;
-      els.verdictText.textContent = `${prefix} (${currentCity}, ${timeLabel}${washTxt}): ${chosen.nota} Umidità ${hum}%, raffiche ${Math.round(wind)} km/h.`;
-      els.verdictStyle.textContent = chosen.piega;
-      els.verdictTip.textContent = chosen.tip + (days !== null && days >= 2 ? ' Evita oli pesanti sulle radici.' : '');
-      els.sourceLine.innerHTML = `Fonte: <a href="${chosen.url}" target="_blank" rel="noopener">${chosen.fonte}</a>`;
+      els.riskScore.textContent = `RISCHIO CRESPO: ${evalResult.score} / 10 · ${timeLabel}`;
+      els.verdictText.textContent = `${prefix} (${currentCity}, ${timeLabel}${washTxt}): ${evalResult.diagnostico} Umidità ${hum}%, rugiada ${dew.toFixed(1)}°C, pioggia ${pop}%.`;
+      els.verdictStyle.textContent = evalResult.piega;
+      els.verdictTip.textContent = evalResult.tip + (days !== null && days >= 2 ? ' Evita oli pesanti sulle radici.' : '');
+      els.sourceLine.innerHTML = `Fonte: <a href="${evalResult.source.url}" target="_blank" rel="noopener">${evalResult.source.fonte}</a>`;
     }
 
     loadSaved();
