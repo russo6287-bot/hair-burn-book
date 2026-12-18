@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff2a85" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hair Burn Book" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151218'/%3E%3Cpath d='M14 43c9-1 18-6 25-17l5-9 8 5-5 11c-4 9-5 14-4 19h-7c-1-4-3-7-6-9-6 4-15 6-25 6z' fill='%23ff2a85'/%3E%3Ccircle cx='18' cy='48' r='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23151218'/%3E%3Cpath d='M39 120c26-2 50-18 69-49l13-24 23 13-13 32c-10 24-13 39-11 52h-20c-1-11-3-20-7-26-18 10-42 16-69 16z' fill='%23ff2a85'/%3E%3Ccircle cx='50' cy='135' r='10' fill='%23ffffff'/%3E%3C/svg%3E" />
   <title>Hair Burn Book — Meteo, Orari & Routine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +44,6 @@
 
     .container { max-width: 900px; margin: 0 auto; }
 
-    /* Topbar moderna */
     .topbar {
       display: flex;
       align-items: center;
@@ -46,12 +53,7 @@
       margin-bottom: 18px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
     h1 {
       font-family: 'Archivo Black', sans-serif;
@@ -67,12 +69,7 @@
       letter-spacing: -0.5px;
     }
 
-    .tagline {
-      font-family: 'Permanent Marker', cursive;
-      font-size: 0.98rem;
-      color: var(--muted);
-    }
-
+    .tagline { font-family: 'Permanent Marker', cursive; font-size: 0.98rem; color: var(--muted); }
     .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .card {
@@ -91,16 +88,10 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .card-title {
-      font-family: 'Archivo Black', sans-serif;
-      font-size: 0.98rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2px;
-    }
-
+    .card-title { font-family: 'Archivo Black', sans-serif; font-size: 0.98rem; text-transform: uppercase; letter-spacing: 0.2px; }
     .controls { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
 
     input[type="text"], input[type="password"] {
@@ -143,16 +134,13 @@
     #quickHairBar button.active,
     #toneBar button.active,
     #slotBar button.active,
+    #dayTabs button.active,
     .tag-btn.active {
       background: var(--pink);
       color: #fff;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
     @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
 
     #map {
@@ -161,42 +149,33 @@
       border: 2.5px solid var(--ink);
       border-radius: 16px;
       z-index: 1;
+      background: #f6f2f6;
     }
 
-    /* Marker Leaflet custom in CSS/HTML puro */
-    .hair-pin-wrapper {
-      background: transparent;
-      border: none;
-    }
+    /* Pin a tacco rosa #ff2a85 su sfondo nero */
+    .heel-pin-wrapper { background: transparent; border: none; }
 
-    .hair-pin {
+    .heel-pin {
       position: relative;
-      width: 30px;
-      height: 30px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: var(--pink);
+      background: var(--ink);
       border: 3px solid #ffffff;
-      box-shadow: 0 6px 14px rgba(21, 18, 24, 0.35), 0 0 0 2px rgba(255, 42, 133, 0.35);
+      box-shadow: 0 7px 16px rgba(21, 18, 24, 0.35), 0 0 0 2px rgba(255, 42, 133, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .hair-pin::after {
+    .heel-pin::after {
       content: "";
       position: absolute;
       inset: -6px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 42, 133, 0.45);
+      border: 2px solid rgba(255, 42, 133, 0.5);
       animation: pinPulse 2.2s ease-out infinite;
       pointer-events: none;
-    }
-
-    .hair-pin-core {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #ffffff;
     }
 
     @keyframes pinPulse {
@@ -204,11 +183,7 @@
       100% { transform: scale(1.65); opacity: 0; }
     }
 
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
     .metric-box {
       border: 2px solid var(--ink);
@@ -220,16 +195,23 @@
     .metric-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
     .metric-val { font-family: 'Archivo Black', sans-serif; font-size: 1.35rem; margin-top: 3px; color: var(--pink); }
 
-    .hourly-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 2px 8px;
-      margin-top: 10px;
+    .day-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .day-tab { border-radius: 999px !important; }
+
+    .wash-banner {
+      padding: 9px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: var(--yellow);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
+    .hourly-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin-top: 6px; }
+
     .hour-chip {
-      min-width: 94px;
+      min-width: 98px;
       border: 2px solid var(--ink);
       border-radius: 14px;
       background: #fff;
@@ -321,11 +303,7 @@
 
     .verdict-text { font-size: 1.12rem; line-height: 1.55; margin-bottom: 14px; font-weight: 500; }
 
-    .verdict-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
+    .verdict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 
     .verdict-sub {
       background: rgba(255, 255, 255, 0.08);
@@ -345,18 +323,49 @@
       margin-bottom: 4px;
     }
 
-    .source-line { margin-top: 12px; font-size: 0.82rem; color: #ffd6ea; }
-    .source-line a { color: var(--yellow); font-weight: 700; }
-
-    .quiz-option {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: #fff;
-      color: var(--ink);
-      margin-bottom: 8px;
+    .bag-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
+    .bag-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--hot-pink);
+      margin-right: 4px;
+    }
+
+    .bag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink);
+      background: rgba(255, 42, 133, 0.16);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .inci-line {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: #ffe8f3;
+    }
+
+    .inci-line strong { color: var(--yellow); text-transform: uppercase; font-size: 0.76rem; letter-spacing: 0.3px; }
+
+    .source-line { margin-top: 10px; font-size: 0.82rem; color: #ffd6ea; }
+    .source-line a { color: var(--yellow); font-weight: 700; }
+
+    .quiz-option { display: block; width: 100%; text-align: left; background: #fff; color: var(--ink); margin-bottom: 8px; }
     .quiz-option.selected { background: var(--pink); color: #fff; }
     .q-block { margin-bottom: 14px; }
     .q-block p { font-weight: 700; margin-bottom: 8px; }
@@ -506,7 +515,7 @@
       <div class="verdict-top">
         <div class="score-pill" id="riskScore">RISCHIO CRESPO: -- / 10</div>
         <div class="controls">
-          <button type="button" class="btn-white btn-sm" id="copyBtn">Copia</button>
+          <button type="button" class="btn-white btn-sm" id="copyBtn">Copia Stories</button>
           <button type="button" class="btn-yellow btn-sm" id="rerollBtn">Nuovo verdetto</button>
         </div>
       </div>
@@ -517,10 +526,16 @@
         <div class="verdict-sub"><strong>Piega consigliata</strong><span id="verdictStyle">In attesa del meteo...</span></div>
         <div class="verdict-sub"><strong>Tip pratico</strong><span id="verdictTip">In attesa del meteo...</span></div>
       </div>
+
+      <div class="bag-row" id="bagRow">
+        <span class="bag-label">In borsa oggi:</span>
+        <span class="bag-pill">In attesa del meteo</span>
+      </div>
+      <div class="inci-line" id="inciLine"><strong>Ingredienti Sì / No:</strong> seleziona una località per leggere l'INCI consigliato.</div>
       <div class="source-line" id="sourceLine"></div>
     </section>
 
-    <!-- MAPPA + DATI + FASCE ORARIE -->
+    <!-- MAPPA + DATI + TAB GIORNI + FASCE ORARIE -->
     <section class="card">
       <div class="grid-2">
         <div id="map"></div>
@@ -533,6 +548,14 @@
       </div>
 
       <div id="hourlySection" class="hidden" style="margin-top: 14px;">
+        <div class="day-tabs" id="dayTabs">
+          <button type="button" class="btn-white btn-sm day-tab active" data-day="today">Oggi</button>
+          <button type="button" class="btn-white btn-sm day-tab" data-day="tomorrow">Domani</button>
+          <button type="button" class="btn-white btn-sm day-tab" data-day="weekend">Weekend</button>
+        </div>
+
+        <div class="wash-banner" id="washAdviceBanner">Consiglio Wash Day: in attesa del confronto oggi/domani...</div>
+
         <div class="card-head">
           <span class="card-title">Fasce orarie</span>
           <div class="controls" id="slotBar">
@@ -599,7 +622,9 @@
     };
 
     let currentWeather = null;
-    let hourlySeries = [];
+    let allHourlySeries = [];
+    let visibleHourlySeries = [];
+    let selectedDayTab = 'today';
     let selectedHourIndex = 0;
     let currentCity = '';
     let currentTone = localStorage.getItem('hairTone') || 'plastics';
@@ -618,6 +643,7 @@
       weatherMetrics: document.getElementById('weatherMetrics'),
       hourlySection: document.getElementById('hourlySection'),
       hourlyStrip: document.getElementById('hourlyStrip'),
+      washAdviceBanner: document.getElementById('washAdviceBanner'),
       bestWindowBanner: document.getElementById('bestWindowBanner'),
       mTemp: document.getElementById('mTemp'),
       mHum: document.getElementById('mHum'),
@@ -638,6 +664,8 @@
       verdictText: document.getElementById('verdictText'),
       verdictStyle: document.getElementById('verdictStyle'),
       verdictTip: document.getElementById('verdictTip'),
+      bagRow: document.getElementById('bagRow'),
+      inciLine: document.getElementById('inciLine'),
       sourceLine: document.getElementById('sourceLine'),
       calendarModal: document.getElementById('calendarModal'),
       openCalendarBtn: document.getElementById('openCalendarBtn'),
@@ -649,7 +677,6 @@
       dayNoteStatus: document.getElementById('dayNoteStatus')
     };
 
-    // Finestra modale calendario
     els.openCalendarBtn.onclick = () => { els.calendarModal.classList.add('open'); renderCalendar(); syncSelectedDayUI(); };
     els.closeCalendarBtn.onclick = () => els.calendarModal.classList.remove('open');
     els.calendarModal.onclick = (e) => { if (e.target === els.calendarModal) els.calendarModal.classList.remove('open'); };
@@ -748,22 +775,33 @@
     document.getElementById('prevMonthBtn').onclick = () => { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderCalendar(); };
     document.getElementById('nextMonthBtn').onclick = () => { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderCalendar(); };
 
-    // Mappa Leaflet con L.divIcon custom (nessuna dipendenza PNG esterna)
+    // Mappa CartoDB Positron + Pin a tacco rosa #ff2a85
     const map = L.map('map').setView([45.5845, 9.2744], 10);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
-    const hairDivIcon = L.divIcon({
-      className: 'hair-pin-wrapper',
-      html: '<div class="hair-pin"><span class="hair-pin-core"></span></div>',
-      iconSize: [30, 30],
-      iconAnchor: [15, 15],
-      popupAnchor: [0, -16]
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd',
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap &copy; CARTO'
+    }).addTo(map);
+
+    const heelDivIcon = L.divIcon({
+      className: 'heel-pin-wrapper',
+      html: `<div class="heel-pin" aria-label="Pin a tacco rosa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 16.5c4.5-.2 8.7-3 12-8.4L18.2 4l3.8 2.2-2.2 5.4c-1.8 4.2-2.2 6.7-1.9 8.9h-3.4c-.2-1.9-.5-3.3-1.1-4.5-3 1.7-7.1 2.6-11.8 2.6v-2.1z" fill="#ff2a85"/>
+          <circle cx="6.2" cy="19.3" r="1.8" fill="#ffffff"/>
+        </svg>
+      </div>`,
+      iconSize: [38, 38],
+      iconAnchor: [19, 19],
+      popupAnchor: [0, -20]
     });
+
     let marker = null;
 
     function updateMap(lat, lon, label) {
       map.setView([lat, lon], 11);
       if (marker) marker.setLatLng([lat, lon]).bindPopup(label).openPopup();
-      else marker = L.marker([lat, lon], { icon: hairDivIcon }).addTo(map).bindPopup(label).openPopup();
+      else marker = L.marker([lat, lon], { icon: heelDivIcon }).addTo(map).bindPopup(label).openPopup();
     }
 
     map.on('click', (e) => {
@@ -787,13 +825,22 @@
       btn.onclick = () => { currentTone = btn.dataset.tone; localStorage.setItem('hairTone', currentTone); syncToneButtons(); if (currentWeather) generateVerdict(); };
     });
 
+    document.querySelectorAll('#dayTabs button[data-day]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#dayTabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedDayTab = btn.dataset.day;
+        applyDayTabSeries();
+      };
+    });
+
     document.querySelectorAll('#slotBar button').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('#slotBar button').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        if (!hourlySeries.length) return;
+        if (!visibleHourlySeries.length) return;
         if (btn.dataset.slot === 'now') selectedHourIndex = 0;
-        else { const idx = hourlySeries.findIndex(h => h.time.endsWith(`T${btn.dataset.slot}`)); if (idx !== -1) selectedHourIndex = idx; }
+        else { const idx = visibleHourlySeries.findIndex(h => h.time.endsWith(`T${btn.dataset.slot}`)); if (idx !== -1) selectedHourIndex = idx; }
         renderHourlyStrip(); applySelectedHourMetrics(); generateVerdict();
       };
     });
@@ -832,8 +879,9 @@
     els.rerollBtn.onclick = () => { if (currentWeather) generateVerdict(); };
 
     els.copyBtn.onclick = async () => {
-      const text = `${els.fetchBadge.textContent}\n${els.riskScore.textContent} — ${currentCity}\n${els.verdictText.textContent}\nPiega: ${els.verdictStyle.textContent}\nTip: ${els.verdictTip.textContent}`;
-      try { await navigator.clipboard.writeText(text); els.copyBtn.textContent = 'Copiato!'; setTimeout(() => (els.copyBtn.textContent = 'Copia'), 1500); } catch {}
+      const bagItems = [...els.bagRow.querySelectorAll('.bag-pill')].map(p => p.textContent).join(', ');
+      const text = `${els.fetchBadge.textContent}\n${els.riskScore.textContent} — ${currentCity}\n${els.verdictText.textContent}\nPiega: ${els.verdictStyle.textContent}\nTip: ${els.verdictTip.textContent}\nIn borsa: ${bagItems}\n${els.inciLine.textContent}`;
+      try { await navigator.clipboard.writeText(text); els.copyBtn.textContent = 'Copiato!'; setTimeout(() => (els.copyBtn.textContent = 'Copia Stories'), 1500); } catch {}
     };
 
     els.searchBtn.onclick = async () => {
@@ -855,24 +903,76 @@
       });
     };
 
+    function dayStress(items) {
+      if (!items.length) return 0;
+      const avg = items.reduce((acc, h) => acc + h.hum * 0.45 + Math.max(0, h.dew) * 2.2 + h.pop * 0.45, 0) / items.length;
+      return avg;
+    }
+
+    function updateWashAdviceBanner() {
+      const todayKey = toDateKey(new Date());
+      const tom = new Date(Date.now() + 86400000);
+      const tomKey = toDateKey(tom);
+
+      const todayItems = allHourlySeries.filter(h => h.time.startsWith(todayKey));
+      const tomItems = allHourlySeries.filter(h => h.time.startsWith(tomKey));
+      const todayRainMax = Math.max(0, ...todayItems.map(h => h.pop));
+      const tomRainMax = Math.max(0, ...tomItems.map(h => h.pop));
+
+      const sToday = dayStress(todayItems);
+      const sTom = dayStress(tomItems);
+
+      if (todayItems.length && tomItems.length && (todayRainMax >= 50 || sToday - sTom >= 7)) {
+        els.washAdviceBanner.textContent = 'Consiglio Wash Day: rimanda lo shampoo a domani — umidità più bassa e la piega ti dura il doppio.';
+      } else if (tomItems.length && sTom - sToday >= 7 && tomRainMax >= 50) {
+        els.washAdviceBanner.textContent = 'Consiglio Wash Day: meglio lavarli oggi — domani il meteo peggiora e smonta la piega.';
+      } else {
+        els.washAdviceBanner.textContent = 'Consiglio Wash Day: condizioni abbastanza simili tra oggi e domani, segui il tuo ritmo solito.';
+      }
+    }
+
+    function applyDayTabSeries() {
+      const todayKey = toDateKey(new Date());
+      const tomKey = toDateKey(new Date(Date.now() + 86400000));
+
+      if (selectedDayTab === 'today') {
+        visibleHourlySeries = allHourlySeries.filter(h => h.time.startsWith(todayKey));
+      } else if (selectedDayTab === 'tomorrow') {
+        visibleHourlySeries = allHourlySeries.filter(h => h.time.startsWith(tomKey));
+      } else {
+        visibleHourlySeries = allHourlySeries.filter(h => {
+          const d = new Date(h.time + ':00').getDay();
+          return d === 0 || d === 6;
+        });
+        if (!visibleHourlySeries.length) visibleHourlySeries = allHourlySeries.slice(-24);
+      }
+
+      selectedHourIndex = 0;
+      document.querySelectorAll('#slotBar button').forEach(b => b.classList.toggle('active', b.dataset.slot === 'now'));
+      renderHourlyStrip();
+      applySelectedHourMetrics();
+      generateVerdict();
+    }
+
     function renderHourlyStrip() {
       els.hourlyStrip.innerHTML = '';
-      hourlySeries.forEach((item, idx) => {
+      visibleHourlySeries.forEach((item, idx) => {
         const chip = document.createElement('div');
         chip.className = 'hour-chip' + (idx === selectedHourIndex ? ' active' : '');
-        chip.innerHTML = `<strong>${item.time.slice(11, 16)}</strong><div class="h-hum">${item.hum}%</div><div class="h-sub">${Math.round(item.temp)}° · ${item.pop}%</div>`;
+        const dayPrefix = selectedDayTab === 'weekend' ? item.time.slice(8, 10) + '/' + item.time.slice(5, 7) + ' ' : '';
+        chip.innerHTML = `<strong>${dayPrefix}${item.time.slice(11, 16)}</strong><div class="h-hum">${item.hum}%</div><div class="h-sub">${Math.round(item.temp)}° · ${item.pop}%</div>`;
         chip.onclick = () => {
           document.querySelectorAll('#slotBar button').forEach(b => b.classList.remove('active'));
           selectedHourIndex = idx; renderHourlyStrip(); applySelectedHourMetrics(); generateVerdict();
         };
         els.hourlyStrip.appendChild(chip);
       });
-      const best = [...hourlySeries].sort((a, b) => (a.hum + a.pop * 0.5 + a.wind * 0.4) - (b.hum + b.pop * 0.5 + b.wind * 0.4))[0];
-      if (best) els.bestWindowBanner.textContent = `Finestra salva-piega: ${best.time.slice(11, 16)} (${best.hum}% umidità, ${best.pop}% pioggia)`;
+      const best = [...visibleHourlySeries].sort((a, b) => (a.hum + a.pop * 0.5 + a.wind * 0.4) - (b.hum + b.pop * 0.5 + b.wind * 0.4))[0];
+      if (best) els.bestWindowBanner.textContent = `Finestra salva-piega: ${best.time.slice(8, 10)}/${best.time.slice(5, 7)} ${best.time.slice(11, 16)} (${best.hum}% umidità, ${best.pop}% pioggia)`;
     }
 
     function applySelectedHourMetrics() {
-      const h = hourlySeries[selectedHourIndex]; if (!h) return;
+      const h = visibleHourlySeries[selectedHourIndex]; if (!h) return;
       currentWeather = {
         temperature_2m: h.temp,
         relative_humidity_2m: h.hum,
@@ -880,7 +980,7 @@
         wind_gusts_10m: h.wind,
         precipitation_probability: h.pop,
         precipitation: h.pop >= 50 ? 1 : 0,
-        timeLabel: h.time.slice(11, 16)
+        timeLabel: `${h.time.slice(8, 10)}/${h.time.slice(5, 7)} ${h.time.slice(11, 16)}`
       };
       els.weatherMetrics.classList.remove('hidden');
       els.mTemp.textContent = `${Math.round(h.temp)}°C`;
@@ -891,33 +991,34 @@
 
     async function fetchWeather(lat, lon) {
       els.locationStatus.textContent = `Aggiorno ${currentCity}...`;
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,dew_point_2m,wind_gusts_10m,precipitation&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,wind_gusts_10m,precipitation_probability&forecast_days=2&timezone=auto`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,dew_point_2m,wind_gusts_10m,precipitation&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,wind_gusts_10m,precipitation_probability&forecast_days=4&timezone=auto`;
       const data = await (await fetch(url)).json();
       const nowIso = data.current.time.slice(0, 13);
       let startIdx = data.hourly.time.findIndex(t => t.startsWith(nowIso)); if (startIdx === -1) startIdx = 0;
 
-      hourlySeries = data.hourly.time.slice(startIdx, startIdx + 18).map((t, i) => ({
-        time: t, temp: data.hourly.temperature_2m[startIdx + i], hum: data.hourly.relative_humidity_2m[startIdx + i],
-        dew: data.hourly.dew_point_2m[startIdx + i], wind: data.hourly.wind_gusts_10m[startIdx + i],
+      allHourlySeries = data.hourly.time.slice(startIdx).map((t, i) => ({
+        time: t,
+        temp: data.hourly.temperature_2m[startIdx + i],
+        hum: data.hourly.relative_humidity_2m[startIdx + i],
+        dew: data.hourly.dew_point_2m[startIdx + i],
+        wind: data.hourly.wind_gusts_10m[startIdx + i],
         pop: data.hourly.precipitation_probability[startIdx + i] ?? 0
       }));
 
-      selectedHourIndex = 0;
-      document.querySelectorAll('#slotBar button').forEach(b => b.classList.toggle('active', b.dataset.slot === 'now'));
       els.hourlySection.classList.remove('hidden');
       els.locationStatus.textContent = `${currentCity}`;
-      renderHourlyStrip(); applySelectedHourMetrics(); generateVerdict();
+      updateWashAdviceBanner();
+      applyDayTabSeries();
     }
 
     function evaluateHairWeather(humidity, dewPoint, pop, wind, forma) {
       const isRainHigh = (pop ?? 0) >= 60;
 
       if (humidity >= 85 && dewPoint < 10) {
-        const risk = isRainHigh ? 'alto' : 'medio';
         return {
           key: 'fog_cold',
           score: isRainHigh ? 8 : 6,
-          risk,
+          risk: isRainHigh ? 'alto' : 'medio',
           diagnostico: isRainHigh
             ? 'Nebbia densa e probabilità di pioggia alta: il rischio è la condensa e le gocce che smontano la piega.'
             : 'Umidità da freddo e nebbia: il rischio è la condensa e la pioggerella che smontano la piega, non l’afa.',
@@ -933,9 +1034,7 @@
           score: isRainHigh ? 10 : 9,
           risk: 'alto',
           diagnostico: 'Punto di rugiada elevato: rischio massimo che il capello assorba acqua dall’aria e si gonfi.',
-          piega: forma === 'Liscio'
-            ? 'Chignon basso compatto o coda levigata con tenuta mirata.'
-            : 'Raccolto morbido o definizione controllata con poca esposizione.',
+          piega: forma === 'Liscio' ? 'Chignon basso compatto o coda levigata con tenuta mirata.' : 'Raccolto morbido o definizione controllata con poca esposizione.',
           tip: 'Prodotti anti-umidità filmanti, gel definenti, zero umettanti (niente glicerina alta) e asciugatura completa con aria fredda finale.',
           source: HAIR_SOURCES.humid_heat
         };
@@ -954,65 +1053,71 @@
       }
 
       if (dewPoint >= 10 && dewPoint <= 14) {
-        const risk = isRainHigh ? 'medio' : 'basso';
         return {
           key: 'ideal',
           score: isRainHigh ? 6 : 2,
-          risk,
-          diagnostico: isRainHigh
-            ? 'Punto di rugiada nella zona ideale, ma occhio alla probabilità di pioggia in arrivo.'
-            : 'Zona ideale per i capelli: bassa probabilità di crespo e tenuta naturale.',
+          risk: isRainHigh ? 'medio' : 'basso',
+          diagnostico: isRainHigh ? 'Punto di rugiada nella zona ideale, ma occhio alla probabilità di pioggia in arrivo.' : 'Zona ideale per i capelli: bassa probabilità di crespo e tenuta naturale.',
           piega: isRainHigh ? 'Semiraccolto pratico con ombrello a portata.' : 'Piega libera, sciolti o onde naturali.',
           tip: isRainHigh ? 'Tieni un siero protettivo in borsa per l’eventuale scroscio.' : 'Mantenimento leggero senza appesantire.',
           source: HAIR_SOURCES.ideal
         };
       }
 
-      // Fascia ponte (es. 5°C <= dewPoint < 10°C con umidità < 85%, oppure dewPoint > 14 e < 15)
       const risk = (isRainHigh || humidity >= 75 || wind >= 28) ? 'medio' : 'basso';
       return {
         key: isRainHigh ? 'rain' : 'ideal',
         score: isRainHigh ? 8 : (risk === 'medio' ? 6 : 3),
         risk,
-        diagnostico: isRainHigh
-          ? 'Probabilità di pioggia sostenuta: meglio proteggere la piega prima di uscire.'
-          : 'Condizioni intermedie: controlla vento e umidità se resti fuori a lungo.',
+        diagnostico: isRainHigh ? 'Probabilità di pioggia sostenuta: meglio proteggere la piega prima di uscire.' : 'Condizioni intermedie: controlla vento e umidità se resti fuori a lungo.',
         piega: isRainHigh ? 'Raccolto ordinato o treccia protetta.' : 'Piega morbida o semiraccolto.',
         tip: isRainHigh ? 'Barriera leggera sulle punte e niente piastra a vista.' : 'Leave-in leggero e controllo delle punte.',
         source: isRainHigh ? HAIR_SOURCES.rain : HAIR_SOURCES.ideal
       };
     }
 
+    function renderBagAndInci(pop, wind, dew) {
+      const bag = [];
+      if ((pop ?? 0) >= 30) bag.push('Ombrello / Cappuccio');
+      if ((wind ?? 0) > 15) bag.push('Mollettone / Elastico');
+      if (dew >= 15) bag.push('Siero anti-crespo');
+      if (dew < 5) bag.push('Olio / Crema mani-capelli');
+      if (!bag.length) bag.push('Mini-spray rinfrescante');
+
+      els.bagRow.innerHTML = `<span class="bag-label">In borsa oggi:</span>` +
+        bag.slice(0, 3).map(item => `<span class="bag-pill">${item}</span>`).join('');
+
+      let inci = 'Equilibrio neutro: mantieni la tua routine leggera senza eccessi.';
+      if (dew >= 15) {
+        inci = 'Evita umettanti (glicerina) in cima all’INCI, sì a siliconi leggeri o oli filmanti.';
+      } else if (dew < 8) {
+        inci = 'Sì a idratanti e burri leggeri, evita troppo gel rigido.';
+      }
+      els.inciLine.innerHTML = `<strong>Ingredienti Sì / No:</strong> ${inci}`;
+    }
+
     function buildFetchBadge(risk, isRainHigh) {
       const isWednesday = new Date().getDay() === 3;
       let base = 'LIVELLO FETCH: 6/10 — OCCHIO ALL\'UMIDITÀ, TESORO';
-      if (risk === 'alto' || isRainHigh) {
-        base = 'LIVELLO FETCH: 2/10 — NON È FETCH, METTI IL CAPPUCCIO';
-      } else if (risk === 'basso') {
-        base = 'LIVELLO FETCH: 10/10 — HAIR DAY APPROVATO DALLE PLASTICS';
-      }
+      if (risk === 'alto' || isRainHigh) base = 'LIVELLO FETCH: 2/10 — NON È FETCH, METTI IL CAPPUCCIO';
+      else if (risk === 'basso') base = 'LIVELLO FETCH: 10/10 — HAIR DAY APPROVATO DALLE PLASTICS';
       return isWednesday ? `${base} · È MERCOLEDÌ: INDOSSIAMO IL ROSA (E UN SIERO ANTI-CRESPO)` : base;
     }
 
     async function generateVerdict() {
       const forma = JSON.parse(localStorage.getItem('hairProfile') || '{}').forma || 'Mosso';
-      const {
-        relative_humidity_2m: hum,
-        dew_point_2m: dew,
-        wind_gusts_10m: wind,
-        precipitation_probability: pop,
-        timeLabel
-      } = currentWeather;
+      const { relative_humidity_2m: hum, dew_point_2m: dew, wind_gusts_10m: wind, precipitation_probability: pop, timeLabel } = currentWeather;
       const days = daysSinceLastWash();
       const isRainHigh = (pop ?? 0) >= 60;
 
       const evalResult = evaluateHairWeather(hum, dew, pop, wind, forma);
       els.fetchBadge.textContent = buildFetchBadge(evalResult.risk, isRainHigh);
+      renderBagAndInci(pop, wind, dew);
 
       const apiKey = localStorage.getItem('geminiApiKey');
       if (apiKey) {
         try {
-          const prompt = `Tono: ${currentTone}. Scrivi SOLO una frase breve per il verdetto (SENZA ripetere la piega consigliata) e un tip pratico coerente con questa regola: "${evalResult.tip}". Dati: ${currentCity} ore ${timeLabel}, umidità ${hum}%, rugiada ${dew.toFixed(1)}°C, pioggia ${pop}%, vento ${Math.round(wind)} km/h, giorni lavaggio ${days ?? 'n/d'}. JSON: {"verdetto":"...","piega":"...","tip":"..."}`;
+          const prompt = `Tono: ${currentTone}. Scrivi SOLO una frase breve per il verdetto (SENZA ripetere la piega consigliata) e un tip pratico coerente con: "${evalResult.tip}". Dati: ${currentCity} ${timeLabel}, umidità ${hum}%, rugiada ${dew.toFixed(1)}°C, pioggia ${pop}%, vento ${Math.round(wind)} km/h, giorni lavaggio ${days ?? 'n/d'}. JSON: {"verdetto":"...","piega":"...","tip":"..."}`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
           });
