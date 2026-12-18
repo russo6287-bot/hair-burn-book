@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hair Burn Book — Meteo & Capelli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff1493;
+      --hot-pink: #ff4fa3;
+      --soft-pink: #ffe4f1;
+      --ink: #141115;
+      --paper: #fffdfb;
+      --yellow: #ffea56;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--soft-pink);
+      background-image:
+        radial-gradient(#ff99c8 1.2px, transparent 1.2px),
+        linear-gradient(135deg, #ffd6ea 0%, #fff0f7 100%);
+      background-size: 20px 20px, 100% 100%;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      transform: rotate(-2deg);
+      box-shadow: 4px 4px 0 var(--pink);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: var(--pink);
+      display: inline-block;
+      padding: 10px 20px;
+      transform: rotate(-1deg);
+      border: 4px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-top: 14px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink);
+      padding: 20px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .card-pink {
+      background: #fff0f8;
+    }
+
+    .card-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], input[type="password"] {
+      flex: 1;
+      min-width: 190px;
+      padding: 12px 14px;
+      border: 3px solid var(--ink);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus {
+      box-shadow: 4px 4px 0 var(--pink);
+    }
+
+    button {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 16px;
+      border: 3px solid var(--ink);
+      background: var(--pink);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    button:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-yellow { background: var(--yellow); color: var(--ink); }
+    .btn-white { background: #fff; color: var(--ink); }
+    .btn-sm { padding: 7px 12px; font-size: 0.85rem; box-shadow: 3px 3px 0 var(--ink); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .metric-box {
+      border: 3px solid var(--ink);
+      background: #fff;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 4px 4px 0 rgba(20, 17, 21, 0.15);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    .metric-val {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.55rem;
+      margin-top: 4px;
+      color: var(--pink);
+    }
+
+    .verdict-box {
+      background: var(--ink);
+      color: #fff;
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--pink);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .score-pill {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: 'Archivo Black', sans-serif;
+      padding: 6px 14px;
+      border: 3px solid var(--ink);
+      font-size: 1rem;
+      margin-bottom: 12px;
+      transform: rotate(-1deg);
+    }
+
+    .verdict-text {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .verdict-sub {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 12px;
+    }
+
+    .verdict-sub strong {
+      display: block;
+      color: var(--hot-pink);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      color: var(--ink);
+      margin-bottom: 8px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .quiz-option.selected {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .q-block {
+      margin-bottom: 16px;
+    }
+
+    .q-block p {
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hidden { display: none; }
+
+    .status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #444;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 24px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-top">On Wednesdays we check the dew point</div><br />
+      <h1>Hair Burn Book</h1>
+      <p class="subtitle">Il meteo che decide se la piega sopravvive.</p>
+    </header>
+
+    <!-- POSIZIONE E METEO -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. Dove sei oggi?</span>
+        <button class="btn-white btn-sm" id="toggleApiBtn">⚙️ Chiave Gemini</button>
+      </div>
+      <div class="controls">
+        <input type="text" id="cityInput" placeholder="Scrivi una città (es. Milano, Roma, Londra...)" />
+        <button id="searchBtn">Cerca</button>
+        <button class="btn-dark" id="geoBtn">📍 Usa la mia posizione</button>
+      </div>
+      <div id="apiPanel" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 2px dashed #141115;">
+        <p style="font-size: 0.85rem; margin-bottom: 8px;">
+          Facoltativo: incolla la tua API Key di Google AI Studio (salvata solo nel tuo browser) per far scrivere i verdetti direttamente a <strong>Gemini</strong>.
+        </p>
+        <div class="controls">
+          <input type="password" id="apiKeyInput" placeholder="AIza..." />
+          <button class="btn-yellow" id="saveApiBtn">Salva chiave</button>
+        </div>
+      </div>
+      <div class="status" id="locationStatus">Inserisci una città o usa il GPS per leggere umidità, punto di rugiada e vento.</div>
+
+      <div class="metrics hidden" id="weatherMetrics">
+        <div class="metric-box">
+          <div class="metric-label">Temperatura</div>
+          <div class="metric-val" id="mTemp">--°C</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Umidità</div>
+          <div class="metric-val" id="mHum">--%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Punto di rugiada</div>
+          <div class="metric-val" id="mDew">--°C</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Vento / Raffiche</div>
+          <div class="metric-val" id="mWind">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILO CAPELLO -->
+    <section class="card card-pink">
+      <div class="card-title">
+        <span>2. Il tuo profilo capello</span>
+        <button class="btn-white btn-sm" id="toggleQuizBtn">Fai / Rifai il quiz</button>
+      </div>
+      <div id="profileSummary">
+        <span class="profile-badge" id="profileBadge">Nessun profilo salvato</span>
+        <p style="margin-top: 8px; font-size: 0.92rem;" id="profileDesc">
+          Fai il mini-quiz di 30 secondi così il verdetto sarà cucito addosso ai tuoi capelli.
+        </p>
+      </div>
+
+      <div id="quizArea" class="hidden" style="margin-top: 16px;">
+        <div class="q-block" data-q="forma">
+          <p>A. Asciugati all'aria senza spazzola, come sono?</p>
+          <button class="quiz-option" data-val="Lisci">Lisci naturali (tipo 1)</button>
+          <button class="quiz-option" data-val="Mossi">Mossi a "S" (tipo 2)</button>
+          <button class="quiz-option" data-val="Ricci">Ricci o molto mossi (tipo 3/4)</button>
+        </div>
+        <div class="q-block" data-q="umidita">
+          <p>B. Appena c'è nebbia o umidità, che dramma succede?</p>
+          <button class="quiz-option" data-val="Crespo esplosivo">Si gonfiano e diventano crespi subito</button>
+          <button class="quiz-option" data-val="Appiattimento">Si afflosciano e perdono piega/volume</button>
+          <button class="quiz-option" data-val="Elettrici">Si elettrizzano o restano più o meno uguali</button>
+        </div>
+        <div class="q-block" data-q="porosita">
+          <p>C. Quanto ci mettono ad asciugarsi?</p>
+          <button class="quiz-option" data-val="Alta porosità">Un attimo (assorbono tutto subito)</button>
+          <button class="quiz-option" data-val="Bassa porosità">Una vita (l'acqua fatica a entrare/uscire)</button>
+        </div>
+        <button id="saveQuizBtn">Salva il mio profilo</button>
+      </div>
+    </section>
+
+    <!-- VERDETTO -->
+    <section class="verdict-box" id="verdictBox">
+      <div class="score-pill" id="riskScore">RISCHIO CRESPO: -- / 10</div>
+      <div class="verdict-text" id="verdictText">
+        Scegli una città qui sopra: le Plastics non possono giudicare la tua piega senza sapere quanta umidità c'è fuori.
+      </div>
+      <div class="verdict-grid">
+        <div class="verdict-sub">
+          <strong>Piega consigliata oggi</strong>
+          <span id="verdictStyle">In attesa del meteo...</span>
+        </div>
+        <div class="verdict-sub">
+          <strong>Tip rapido anti-dramma</strong>
+          <span id="verdictTip">In attesa del meteo...</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Creato con GitHub Pages + Open-Meteo + Gemini (opzionale).
+    </div>
+  </div>
+
+  <script>
+    let currentWeather = null;
+    let currentCity = "";
+    const quizAnswers = {};
+
+    const els = {
+      cityInput: document.getElementById('cityInput'),
+      searchBtn: document.getElementById('searchBtn'),
+      geoBtn: document.getElementById('geoBtn'),
+      locationStatus: document.getElementById('locationStatus'),
+      weatherMetrics: document.getElementById('weatherMetrics'),
+      mTemp: document.getElementById('mTemp'),
+      mHum: document.getElementById('mHum'),
+      mDew: document.getElementById('mDew'),
+      mWind: document.getElementById('mWind'),
+      toggleApiBtn: document.getElementById('toggleApiBtn'),
+      apiPanel: document.getElementById('apiPanel'),
+      apiKeyInput: document.getElementById('apiKeyInput'),
+      saveApiBtn: document.getElementById('saveApiBtn'),
+      toggleQuizBtn: document.getElementById('toggleQuizBtn'),
+      quizArea: document.getElementById('quizArea'),
+      saveQuizBtn: document.getElementById('saveQuizBtn'),
+      profileBadge: document.getElementById('profileBadge'),
+      profileDesc: document.getElementById('profileDesc'),
+      riskScore: document.getElementById('riskScore'),
+      verdictText: document.getElementById('verdictText'),
+      verdictStyle: document.getElementById('verdictStyle'),
+      verdictTip: document.getElementById('verdictTip')
+    };
+
+    // Carica profilo e API key salvati
+    function loadSaved() {
+      const savedProfile = localStorage.getItem('hairProfile');
+      if (savedProfile) {
+        const p = JSON.parse(savedProfile);
+        els.profileBadge.textContent = `${p.forma} · ${p.porosita}`;
+        els.profileDesc.textContent = `Reazione all'umidità: ${p.umidita}.`;
+      }
+      const savedKey = localStorage.getItem('geminiApiKey');
+      if (savedKey) els.apiKeyInput.value = savedKey;
+    }
+
+    els.toggleApiBtn.onclick = () => els.apiPanel.classList.toggle('hidden');
+    els.saveApiBtn.onclick = () => {
+      localStorage.setItem('geminiApiKey', els.apiKeyInput.value.trim());
+      alert('Chiave salvata solo nel tuo browser!');
+      els.apiPanel.classList.add('hidden');
+      if (currentWeather) generateVerdict();
+    };
+
+    els.toggleQuizBtn.onclick = () => els.quizArea.classList.toggle('hidden');
+
+    document.querySelectorAll('.quiz-option').forEach(btn => {
+      btn.onclick = () => {
+        const block = btn.closest('.q-block');
+        const q = block.dataset.q;
+        block.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        quizAnswers[q] = btn.dataset.val;
+      };
+    });
+
+    els.saveQuizBtn.onclick = () => {
+      if (!quizAnswers.forma || !quizAnswers.umidita || !quizAnswers.porosita) {
+        alert('Rispondi a tutte e 3 le domande, tesoro!');
+        return;
+      }
+      localStorage.setItem('hairProfile', JSON.stringify(quizAnswers));
+      loadSaved();
+      els.quizArea.classList.add('hidden');
+      if (currentWeather) generateVerdict();
+    };
+
+    // Cerca città con Open-Meteo Geocoding
+    els.searchBtn.onclick = async () => {
+      const name = els.cityInput.value.trim();
+      if (!name) return;
+      els.locationStatus.textContent = `Cerco "${name}"...`;
+      try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=it`);
+        const data = await res.json();
+        if (!data.results || !data.results.length) {
+          els.locationStatus.textContent = 'Città non trovata. Riprova!';
+          return;
+        }
+        const loc = data.results[0];
+        currentCity = `${loc.name}${loc.country ? ', ' + loc.country : ''}`;
+        fetchWeather(loc.latitude, loc.longitude);
+      } catch (e) {
+        els.locationStatus.textContent = 'Errore durante la ricerca della città.';
+      }
+    };
+
+    // Geolocalizzazione
+    els.geoBtn.onclick = () => {
+      if (!navigator.geolocation) {
+        els.locationStatus.textContent = 'Il tuo browser non supporta la geolocalizzazione.';
+        return;
+      }
+      els.locationStatus.textContent = 'Sto leggendo la tua posizione...';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          currentCity = 'La tua posizione';
+          fetchWeather(pos.coords.latitude, pos.coords.longitude);
+        },
+        () => {
+          els.locationStatus.textContent = 'Permesso negato: scrivi la tua città nella barra qui sopra.';
+        }
+      );
+    };
+
+    async function fetchWeather(lat, lon) {
+      els.locationStatus.textContent = `Leggo il meteo per ${currentCity}...`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,dew_point_2m,wind_speed_10m,wind_gusts_10m,precipitation&timezone=auto`;
+      const res = await fetch(url);
+      const data = await res.json();
+      currentWeather = data.current;
+
+      els.locationStatus.textContent = `Meteo live per: ${currentCity}`;
+      els.weatherMetrics.classList.remove('hidden');
+      els.mTemp.textContent = `${Math.round(currentWeather.temperature_2m)}°C`;
+      els.mHum.textContent = `${currentWeather.relative_humidity_2m}%`;
+      els.mDew.textContent = `${Math.round(currentWeather.dew_point_2m)}°C`;
+      els.mWind.textContent = `${Math.round(currentWeather.wind_speed_10m)} / ${Math.round(currentWeather.wind_gusts_10m)} km/h`;
+
+      generateVerdict();
+    }
+
+    async function generateVerdict() {
+      const profile = JSON.parse(localStorage.getItem('hairProfile') || '{"forma":"Mossi","umidita":"Crespo esplosivo","porosita":"Alta porosità"}');
+      const hum = currentWeather.relative_humidity_2m;
+      const dew = currentWeather.dew_point_2m;
+      const wind = currentWeather.wind_gusts_10m;
+      const rain = currentWeather.precipitation;
+
+      // Calcolo score locale (funziona sempre)
+      let score = 2;
+      if (hum > 70) score += 2;
+      if (hum > 85) score += 2;
+      if (dew >= 14) score += 2;
+      if (wind > 25) score += 1;
+      if (rain > 0) score += 2;
+      score = Math.min(10, score);
+
+      const apiKey = localStorage.getItem('geminiApiKey');
+      if (apiKey) {
+        els.verdictText.textContent = 'Le Plastics stanno consultando lo specchio con Gemini...';
+        try {
+          const prompt = `Sei l'autrice del Burn Book in stile Mean Girls, ironica ma super utile.
+Dati meteo di ${currentCity}: temperatura ${currentWeather.temperature_2m}°C, umidità ${hum}%, punto di rugiada ${dew}°C, vento/raffiche ${wind} km/h, pioggia ${rain}mm.
+Profilo capelli dell'utente: ${profile.forma}, reazione umidità: ${profile.umidita}, ${profile.porosita}.
+Rispondi SOLO in JSON valido con queste 3 chiavi in italiano:
+{"verdetto": "frase ironica di 1-2 righe", "piega": "piega consigliata oggi", "tip": "consiglio rapido prodotto/tecnica"}`;
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          const data = await res.json();
+          const raw = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+          const parsed = JSON.parse(raw);
+
+          els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10`;
+          els.verdictText.textContent = parsed.verdetto;
+          els.verdictStyle.textContent = parsed.piega;
+          els.verdictTip.textContent = parsed.tip;
+          return;
+        } catch (err) {
+          console.warn('Fallback locale attivato:', err);
+        }
+      }
+
+      // Fallback locale ironico
+      els.riskScore.textContent = `RISCHIO CRESPO: ${score} / 10`;
+      if (score >= 8) {
+        els.verdictText.textContent = `"Stop trying to make la piastra happen." Con ${hum}% di umidità fuori è uno scherzo: raccoglili prima che diventino una nuvola.`;
+        els.verdictStyle.textContent = 'Chignon basso tirato (sleek bun) o treccia morbida.';
+        els.verdictTip.textContent = 'Olio o siero anti-umidità sulle lunghezze e non toccarli da asciutti.';
+      } else if (score >= 5) {
+        els.verdictText.textContent = `Situazione da tenere d'occhio a ${currentCity}: il vento a ${Math.round(wind)} km/h e l'umidità al ${hum}% non perdonano le pieghe improvvisate.`;
+        els.verdictStyle.textContent = 'Semiraccolto chic o mollettone pronto in borsa.';
+        els.verdictTip.textContent = 'Usa un termoprotettore anti-crespo e chiudi con un velo di lacca flessibile.';
+      } else {
+        els.verdictText.textContent = `È ufficialmente un giorno da protagonista: l'aria è dalla tua parte, i tuoi capelli ${profile.forma.toLowerCase()} possono uscire senza drammi.`;
+        els.verdictStyle.textContent = 'Sciolti al massimo del volume o piega morbida.';
+        els.verdictTip.textContent = 'Basta una goccia di olio leggero sulle punte per la lucidità.';
+      }
+    }
+
+    loadSaved();
+  </script>
+</body>
+</html>
